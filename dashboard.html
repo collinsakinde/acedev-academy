@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="description"
+			content="Your AceDev Academy learning dashboard" />
+		<title>Dashboard</title>
+
+		<link
+			rel="stylesheet"
+			href="./css/global.css" />
+
+		<link
+			rel="stylesheet"
+			href="./css/dashboard.css" />
+		<link
+			rel="icon"
+			href="./assets/logo.svg" />
+	</head>
+
+	<body class="centered-page">
+		<a
+			class="skip-link"
+			href="#main-content"
+			>Skip to content
+		</a>
+
+		<div
+			id="toast"
+			aria-live="polite"
+			aria-atomic="true">
+			<span></span>
+			<button
+				type="button"
+				id="toast-close"
+				aria-label="Dismiss notification"
+				disabled>
+				×
+			</button>
+		</div>
+
+		<div class="page-wrapper">
+			<nav aria-label="Main navigation">
+				<a
+					class="logo"
+					href="./index.html"
+					aria-label="AceDev home">
+					<img
+						class="svg"
+						src="./assets/logo.svg"
+						alt="AceDev Academy Logo"
+						width="36"
+						height="36" />
+				</a>
+
+				<button
+					id="menu-toggle"
+					type="button"
+					aria-label="Open navigation"
+					aria-controls="nav-list"
+					aria-expanded="false">
+					<img
+						class="svg"
+						src="./assets/menu-open.svg"
+						alt=""
+						aria-hidden="true"
+						width="32"
+						height="32" />
+				</button>
+
+				<ul
+					id="nav-list"
+					role="list">
+					<li><a href="./index.html">Home</a></li>
+
+					<li class="auth-only">
+						<a
+							href="./dashboard.html"
+							aria-current="page"
+							>Dashboard
+						</a>
+					</li>
+
+					<li class="guest-only">
+						<a href="./login.html">Login</a>
+					</li>
+
+					<li class="guest-only">
+						<a
+							href="./signup.html"
+							class="btn-primary"
+							>Sign up
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<div class="page-center">
+				<header>
+					<h1>Dashboard</h1>
+					<p>Your learning space at AceDev Academy.</p>
+				</header>
+				<main id="main-content">
+					<section class="dashboard-card">
+						<h2>Account</h2>
+						<p id="dashboard-greeting"></p>
+						<button
+							type="button"
+							id="logout-btn"
+							class="btn-primary">
+							Log out
+						</button>
+					</section>
+				</main>
+			</div>
+
+			<footer>
+				<p>© 2026 AceDev Academy</p>
+
+				<small> Built for future developers </small>
+
+				<p>
+					Explore additional learning resources at
+					<a
+						href="https://www.freecodecamp.org/"
+						target="_blank"
+						rel="noopener noreferrer">
+						freeCodeCamp</a
+					>.
+				</p>
+
+				<p>
+					<button
+						type="button"
+						id="back-to-top">
+						Go to top
+					</button>
+				</p>
+			</footer>
+		</div>
+
+		<script
+			src="./js/global.js"
+			defer></script>
+		<script
+			src="./js/dashboard.js"
+			defer></script>
+	</body>
+</html>

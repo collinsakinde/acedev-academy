@@ -1,5 +1,4 @@
 <!doctype html>
-
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
@@ -15,145 +14,81 @@
 
 		<link
 			rel="stylesheet"
+			href="./css/global.css" />
+
+		<link
+			rel="stylesheet"
 			href="./css/index.css" />
+		<link
+			rel="icon"
+			href="./assets/logo.svg" />
 	</head>
+
 	<body>
+		<a
+			class="skip-link"
+			href="#main-content"
+			>Skip to content
+		</a>
+
+		<nav aria-label="Main navigation">
+			<a
+				class="logo"
+				href="./index.html"
+				aria-label="AceDev home">
+				<img
+					class="svg"
+					src="./assets/logo.svg"
+					alt="AceDev Academy Logo"
+					width="36"
+					height="36" />
+			</a>
+
+			<button
+				id="menu-toggle"
+				type="button"
+				aria-label="Open navigation"
+				aria-controls="nav-list"
+				aria-expanded="false">
+				<img
+					class="svg"
+					src="./assets/menu-open.svg"
+					alt=""
+					aria-hidden="true"
+					width="32"
+					height="32" />
+			</button>
+
+			<ul
+				id="nav-list"
+				role="list">
+				<li>
+					<a
+						href="./index.html"
+						aria-current="page"
+						>Home
+					</a>
+				</li>
+
+				<li class="auth-only">
+					<a href="./dashboard.html">Dashboard</a>
+				</li>
+
+				<li class="guest-only">
+					<a href="./login.html">Login</a>
+				</li>
+
+				<li class="guest-only">
+					<a
+						href="./signup.html"
+						class="btn-primary"
+						>Sign up
+					</a>
+				</li>
+			</ul>
+		</nav>
+
 		<header>
-			<nav aria-label="Main Navigation">
-				<ul>
-					<li>
-						<a
-							href="./index.html"
-							aria-label="AceDev home">
-							<svg
-								width="36"
-								height="36"
-								viewBox="0 0 512 512"
-								fill="none"
-								xmlns="http://www.w3.org/2000/svg">
-								<defs>
-									<radialGradient
-										id="bgGrad"
-										cx="50%"
-										cy="40%"
-										r="60%">
-										<stop
-											offset="0%"
-											stop-color="#2D0A5E" />
-										<stop
-											offset="100%"
-											stop-color="#07050F" />
-									</radialGradient>
-									<linearGradient
-										id="aGrad"
-										x1="30%"
-										y1="0%"
-										x2="70%"
-										y2="100%">
-										<stop
-											offset="0%"
-											stop-color="#C084FC" />
-										<stop
-											offset="50%"
-											stop-color="#8B5CF6" />
-										<stop
-											offset="100%"
-											stop-color="#6D28D9" />
-									</linearGradient>
-									<radialGradient
-										id="glowRing"
-										cx="50%"
-										cy="50%"
-										r="50%">
-										<stop
-											offset="70%"
-											stop-color="#7C3AED"
-											stop-opacity="0" />
-										<stop
-											offset="100%"
-											stop-color="#7C3AED"
-											stop-opacity="0.6" />
-									</radialGradient>
-									<filter
-										id="glow"
-										x="-20%"
-										y="-20%"
-										width="140%"
-										height="140%">
-										<feGaussianBlur
-											stdDeviation="8"
-											result="blur" />
-										<feMerge>
-											<feMergeNode in="blur" />
-											<feMergeNode in="SourceGraphic" />
-										</feMerge>
-									</filter>
-									<clipPath id="circle">
-										<circle
-											cx="256"
-											cy="256"
-											r="250" />
-									</clipPath>
-								</defs>
-								<!-- Outer glow ring -->
-								<circle
-									cx="256"
-									cy="256"
-									r="256"
-									fill="url(#glowRing)" />
-
-								<!-- Main circle background -->
-								<circle
-									cx="256"
-									cy="256"
-									r="250"
-									fill="url(#bgGrad)" />
-
-								<!-- Subtle inner ring -->
-								<circle
-									cx="256"
-									cy="256"
-									r="240"
-									fill="none"
-									stroke="#7C3AED"
-									stroke-width="1.5"
-									stroke-opacity="0.3" />
-
-								<!-- Stylized A — two diagonal legs + crossbar, with open base -->
-								<!-- Left leg -->
-								<path
-									d="M256 100 L138 390 L186 390 L256 198 L326 390 L374 390 L256 100Z"
-									fill="url(#aGrad)"
-									filter="url(#glow)" />
-								<!-- Crossbar cutout (negative space for the A hole) -->
-								<path
-									d="M213 285 L299 285 L285 320 L227 320Z"
-									fill="url(#bgGrad)" />
-								<!-- Bottom gap — open base between legs -->
-								<path
-									d="M186 390 L227 320 L285 320 L326 390"
-									fill="url(#bgGrad)" />
-							</svg>
-						</a>
-					</li>
-
-					<li><a href="./index.html">Home</a></li>
-
-					<li><a href="./about.html">About</a></li>
-
-					<li><a href="./contact.html">Contact</a></li>
-
-					<li><a href="./login.html">Login</a></li>
-
-					<li>
-						<a
-							href="./signup.html"
-							class="btn-primary"
-							>Sign up
-						</a>
-					</li>
-				</ul>
-			</nav>
 			<h1>AceDev Academy</h1>
 
 			<p>
@@ -161,131 +96,100 @@
 			</p>
 		</header>
 
-		<main>
-			<section class="hero">
-				<div class="container">
-					<h2>Master Modern Development</h2>
+		<main id="main-content">
+			<section class="hero container">
+				<h2>Master Modern Development</h2>
 
-					<p>
-						Learn frontend, backend, and fullstack development through
-						real-world projects.
-					</p>
+				<p>
+					Learn frontend, backend, and fullstack development through real-world
+					projects.
+				</p>
 
-					<p>
-						Build portfolio-quality projects, earn certificates, and become
-						job-ready with practical lessons.
-					</p>
+				<p>
+					Build portfolio-quality projects, earn certificates, and become
+					job-ready with practical lessons.
+				</p>
 
-					<a
-						href="./signup.html"
-						class="btn-primary">
-						Start Learning
-					</a>
-				</div>
+				<a
+					href="./signup.html"
+					class="btn-primary">
+					Start Learning
+				</a>
 			</section>
 
-			<section class="features">
-				<div class="container features">
-					<h2>Features</h2>
-					<div class="feature">
-						<article>
-							<h3>Frontend Development</h3>
+			<section class="container">
+				<h2>Features</h2>
 
-							<p>
-								Learn HTML, CSS, JavaScript, responsive design, and UI
-								architecture.
-							</p>
-						</article>
-					</div>
-
-					<div class="feature">
-						<article>
-							<h3>Backend Development</h3>
-
-							<p>
-								Learn backend engineering with Python, APIs, databases,
-								authentication and server logic
-							</p>
-						</article>
-					</div>
-
-					<div class="feature">
-						<article>
-							<h3>Why Learn Backend?</h3>
-
-							<p>
-								Backend development powers applications, databases, APIs,
-								authentication and more.
-							</p>
-						</article>
-					</div>
-				</div>
-			</section>
-
-			<section class="learning-process">
-				<div class="container">
-					<h3>How learning works</h3>
-
-					<ol>
-						<li>Your Learning Journey</li>
-						<li>Building Projects</li>
-						<li>Master Full-Stack Development</li>
-					</ol>
-				</div>
-			</section>
-
-			<aside>
-				<div class="container">
-					<h3>Student Review</h3>
-
-					<p>
-						"I built my first responsive website within two weeks." — Collins,
-						Student
-					</p>
-				</div>
-			</aside>
-
-			<section class="contact">
-				<div class="container">
-					<h3>Contact Us</h3>
-
-					<address>
-						<p>
-							Email:
-							<a href="mailto:collins.akinde@gmail.com">
-								collins.akinde@gmail.com
-							</a>
-						</p>
+				<div class="features">
+					<article class="feature">
+						<h3>Frontend Development</h3>
 
 						<p>
-							Phone:
-							<a href="tel:+2347039349948"> +234(0)7039349948 </a>
+							Learn HTML, CSS, JavaScript, responsive design, and UI
+							architecture.
 						</p>
-					</address>
+					</article>
 
-					<p>
-						For more information visit
+					<article class="feature">
+						<h3>Backend Development</h3>
 
-						<a
-							href="https://freecodecamp.org"
-							rel="noopener noreferrer">
-							FreeCodeCamp
-						</a>
-					</p>
+						<p>
+							Learn backend engineering with Python, APIs, databases,
+							authentication and server logic
+						</p>
+					</article>
+
+					<article class="feature">
+						<h3>Full-Stack Development</h3>
+
+						<p>
+							Learn frontend and backend technologies and concepts, and
+							integrate frontend projects into professional full-stack projects.
+						</p>
+					</article>
 				</div>
 			</section>
-			<section class="cta">
-				<div class="container">
-					<h2>Ready To Start Building?</h2>
 
-					<p>Join AceDev Academy today.</p>
+			<section class="container">
+				<h2>How Learning Works</h2>
 
-					<a
-						href="./signup.html"
-						class="btn-primary">
-						Create Account
-					</a>
-				</div>
+				<ol class="learning-process">
+					<li class="process">
+						<h3>Learn the Fundamentals</h3>
+						<p>
+							Build a strong foundation by understanding programming concepts,
+							tools, and technologies through structured lessons.
+						</p>
+					</li>
+
+					<li class="process">
+						<h3>Apply Your Knowledge</h3>
+						<p>
+							Strengthen your understanding through practical exercises,
+							problem-solving, and progressively challenging projects.
+						</p>
+					</li>
+
+					<li class="process">
+						<h3>Demonstrate Your Skills</h3>
+						<p>
+							Put your knowledge to the test by building substantial projects
+							that demonstrate your practical abilities.
+						</p>
+					</li>
+				</ol>
+			</section>
+
+			<section class="cta container">
+				<h2>Ready To Start Building?</h2>
+
+				<p>Join AceDev Academy today.</p>
+
+				<a
+					href="./signup.html"
+					class="btn-primary">
+					Create Account
+				</a>
 			</section>
 		</main>
 
@@ -295,9 +199,25 @@
 			<small> Built for future developers </small>
 
 			<p>
-				<a href="#"> Go to top </a>
+				Explore additional learning resources at
+				<a
+					href="https://www.freecodecamp.org/"
+					target="_blank"
+					rel="noopener noreferrer">
+					freeCodeCamp</a
+				>.
+			</p>
+
+			<p>
+				<button
+					type="button"
+					id="back-to-top">
+					Go to top
+				</button>
 			</p>
 		</footer>
-		<script src="./index.js"></script>
+		<script
+			src="./js/global.js"
+			defer></script>
 	</body>
 </html>

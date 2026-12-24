@@ -12,59 +12,196 @@
 
 		<link
 			rel="stylesheet"
+			href="./css/global.css" />
+
+		<link
+			rel="stylesheet"
 			href="./css/login.css" />
+
+		<link
+			rel="icon"
+			href="./assets/logo.svg" />
 	</head>
-	<body>
-		<header>
-			<div id="toast"></div>
-			<h1>Sign in</h1>
-			<p>Sign in to AceDev Academy to continue learning.</p>
-		</header>
-		<main>
-			<form>
-				<fieldset>
-					<legend>Account Information</legend>
 
-					<div class="form-group">
-						<label for="username">Username:</label>
-						<input
-							type="text"
-							id="username"
-							name="username"
-							placeholder="Enter your username or email adress"
-							autocomplete="username"
-							required />
-					</div>
+	<body class="centered-page">
+		<a
+			class="skip-link"
+			href="#main-content"
+			>Skip to content
+		</a>
 
-					<div class="form-group">
-						<label for="password">Password:</label>
+		<div
+			id="toast"
+			aria-live="polite"
+			aria-atomic="true">
+			<span></span>
+			<button
+				type="button"
+				id="toast-close"
+				aria-label="Dismiss notification"
+				disabled>
+				×
+			</button>
+		</div>
 
-						<input
-							type="password"
-							id="password"
-							name="password"
-							placeholder="Enter your password"
-							minlength="8"
-							maxlength="16"
-							autocomplete="current-password"
-							required />
-					</div>
-					<div class="form-group">
-						<button type="submit">Sign In</button>
+		<div class="page-wrapper">
+			<nav aria-label="Main navigation">
+				<a
+					class="logo"
+					href="./index.html"
+					aria-label="AceDev home">
+					<img
+						class="svg"
+						src="./assets/logo.svg"
+						alt="AceDev Academy Logo"
+						width="36"
+						height="36" />
+				</a>
 
-						<p>
-							Don't have an account?
-							<a href="./signup.html"> Sign Up</a>
-						</p>
-					</div>
-				</fieldset>
-			</form>
-		</main>
+				<button
+					id="menu-toggle"
+					type="button"
+					aria-label="Open navigation"
+					aria-controls="nav-list"
+					aria-expanded="false">
+					<img
+						class="svg"
+						src="./assets/menu-open.svg"
+						alt=""
+						aria-hidden="true"
+						width="32"
+						height="32" />
+				</button>
 
-		<footer>
-			<p>© 2026 AceDev Academy</p>
-			<small>Built for future developers</small>
-		</footer>
-		<script src="/js/login.js"></script>
+				<ul
+					id="nav-list"
+					role="list">
+					<li><a href="./index.html">Home</a></li>
+
+					<li class="auth-only">
+						<a href="./dashboard.html">Dashboard</a>
+					</li>
+
+					<li class="guest-only">
+						<a
+							href="./login.html"
+							aria-current="page"
+							>Login
+						</a>
+					</li>
+
+					<li class="guest-only">
+						<a
+							href="./signup.html"
+							class="btn-primary"
+							>Sign up
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<div class="page-center">
+				<header>
+					<h1>Sign in</h1>
+					<p>Sign in to AceDev Academy to continue learning.</p>
+				</header>
+				<main id="main-content">
+					<form novalidate>
+						<div class="form-group">
+							<label for="username">Username</label>
+							<input
+								type="text"
+								id="username"
+								name="username"
+								placeholder="Enter your username or email address"
+								autocomplete="username"
+								required />
+							<span
+								class="error"
+								role="alert"
+								aria-live="polite"></span>
+						</div>
+
+						<div class="form-group">
+							<label for="password">Password</label>
+
+							<div class="password-wrapper">
+								<input
+									type="password"
+									id="password"
+									name="password"
+									placeholder="Enter your password"
+									minlength="8"
+									maxlength="16"
+									autocomplete="current-password"
+									required />
+								<button
+									type="button"
+									class="toggle-password"
+									aria-label="Show password"
+									aria-pressed="false">
+									<img
+										class="svg"
+										src="./assets/eye-open.svg"
+										alt=""
+										aria-hidden="true"
+										width="32"
+										height="32" />
+								</button>
+							</div>
+							<span
+								class="error"
+								role="alert"
+								aria-live="polite"></span>
+						</div>
+
+						<div class="form-group">
+							<button
+								type="submit"
+								id="submitBtn">
+								Sign In
+							</button>
+						</div>
+						<div>
+							<p>
+								Don't have an account?
+								<a href="./signup.html"> Sign Up</a>
+							</p>
+						</div>
+					</form>
+				</main>
+			</div>
+
+			<footer>
+				<p>© 2026 AceDev Academy</p>
+
+				<small> Built for future developers </small>
+
+				<p>
+					Explore additional learning resources at
+					<a
+						href="https://www.freecodecamp.org/"
+						target="_blank"
+						rel="noopener noreferrer">
+						freeCodeCamp</a
+					>.
+				</p>
+
+				<p>
+					<button
+						type="button"
+						id="back-to-top">
+						Go to top
+					</button>
+				</p>
+			</footer>
+		</div>
+
+		<script
+			src="./js/global.js"
+			defer></script>
+		<script
+			src="./js/login.js"
+			defer></script>
 	</body>
 </html>

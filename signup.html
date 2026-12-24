@@ -12,34 +12,100 @@
 
 		<link
 			rel="stylesheet"
+			href="./css/global.css" />
+
+		<link
+			rel="stylesheet"
 			href="./css/signup.css" />
 
+		<link
+			rel="icon"
+			href="./assets/logo.svg" />
 		<title>Sign Up</title>
 	</head>
-	<body>
-		<header>
-			<div id="toast"></div>
-			<h1>Sign Up</h1>
-			<p>Join AceDev Academy and start learning development.</p>
-		</header>
-		<main>
-			<p
-				id="stepCounter"
-				style="
-					text-align: center;
-					margin-bottom: 10px;
-					color: #3ccddf;
-					font-weight: bold;
-				">
-				Step 1 of 4
-			</p>
-			<form>
-				<fieldset>
-					<legend>Account Information</legend>
+	<body class="centered-page">
+		<a
+			class="skip-link"
+			href="#main-content"
+			>Skip to content
+		</a>
 
-					<div class="step active">
+		<div
+			id="toast"
+			aria-live="polite"
+			aria-atomic="true">
+			<span></span>
+			<button
+				type="button"
+				id="toast-close"
+				aria-label="Dismiss notification"
+				disabled>
+				×
+			</button>
+		</div>
+
+		<div class="page-wrapper">
+			<nav aria-label="Main navigation">
+				<a
+					class="logo"
+					href="./index.html"
+					aria-label="AceDev home">
+					<img
+						class="svg"
+						src="./assets/logo.svg"
+						alt="AceDev Academy Logo"
+						width="36"
+						height="36" />
+				</a>
+
+				<button
+					id="menu-toggle"
+					type="button"
+					aria-label="Open navigation"
+					aria-controls="nav-list"
+					aria-expanded="false">
+					<img
+						class="svg"
+						src="./assets/menu-open.svg"
+						alt=""
+						aria-hidden="true"
+						width="32"
+						height="32" />
+				</button>
+
+				<ul
+					id="nav-list"
+					role="list">
+					<li><a href="./index.html">Home</a></li>
+
+					<li class="auth-only">
+						<a href="./dashboard.html">Dashboard</a>
+					</li>
+
+					<li class="guest-only">
+						<a href="./login.html">Login</a>
+					</li>
+
+					<li class="guest-only">
+						<a
+							href="./signup.html"
+							class="btn-primary"
+							aria-current="page"
+							>Sign up
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<div class="page-center">
+				<header>
+					<h1>Sign Up</h1>
+					<p>Join AceDev Academy and start learning development.</p>
+				</header>
+				<main id="main-content">
+					<form novalidate>
 						<div class="form-group">
-							<label for="name">Full Name:</label>
+							<label for="name">Full Name</label>
 							<input
 								type="text"
 								id="name"
@@ -49,11 +115,12 @@
 								required />
 							<span
 								class="error"
+								role="alert"
 								aria-live="polite"></span>
 						</div>
 
 						<div class="form-group">
-							<label for="username">Username:</label>
+							<label for="username">Username</label>
 							<input
 								type="text"
 								id="username"
@@ -64,11 +131,12 @@
 								required />
 							<span
 								class="error"
+								role="alert"
 								aria-live="polite"></span>
 						</div>
 
 						<div class="form-group">
-							<label for="email">Email:</label>
+							<label for="email">Email</label>
 							<input
 								type="email"
 								id="email"
@@ -78,218 +146,123 @@
 								required />
 							<span
 								class="error"
-								aria-live="polite"></span>
-						</div>
-					</div>
-
-					<div class="step">
-						<div class="form-group">
-							<label for="number"> Phone Number (Optional): </label>
-
-							<input
-								type="tel"
-								id="number"
-								name="number"
-								placeholder="08012345678"
-								pattern="^(?:\+234|0)[789][01][0-9]{8}$" />
-							<span
-								class="error"
+								role="alert"
 								aria-live="polite"></span>
 						</div>
 
 						<div class="form-group">
-							<label for="course"> Choose Learning Track: </label>
+							<label for="password">Password</label>
 
-							<select
-								id="course"
-								name="course">
-								<option value="frontend">Frontend</option>
-
-								<option value="backend">Backend</option>
-
-								<option
-									value="fullstack"
-									selected>
-									Fullstack
-								</option>
-							</select>
-						</div>
-
-						<div class="options-group">
-							<div class="special-group">
-								<p class="special-input">Experience Level:</p>
-
+							<div class="password-wrapper">
 								<input
-									type="radio"
-									name="experience"
-									class="special-input"
-									id="beginner"
-									value="beginner"
-									checked />
-
-								<label
-									for="beginner"
-									class="special-input">
-									Beginner
-								</label>
-
-								<input
-									type="radio"
-									name="experience"
-									class="special-input"
-									id="intermediate"
-									value="intermediate" />
-
-								<label
-									for="intermediate"
-									class="special-input">
-									Intermediate
-								</label>
+									type="password"
+									id="password"
+									name="password"
+									placeholder="Enter your password"
+									minlength="8"
+									maxlength="16"
+									autocomplete="new-password"
+									required />
+								<button
+									type="button"
+									class="toggle-password"
+									aria-label="Show password"
+									aria-pressed="false">
+									<img
+										class="svg"
+										src="./assets/eye-open.svg"
+										alt=""
+										aria-hidden="true"
+										width="32"
+										height="32" />
+								</button>
 							</div>
+
+							<span
+								class="error"
+								role="alert"
+								aria-live="polite"></span>
 						</div>
-					</div>
 
-					<div class="step">
-						<div class="options-group">
-							<div class="special-group">
-								<p class="special-input">Skills Interested In:</p>
+						<div class="form-group">
+							<label for="confirm-password"> Confirm Password </label>
 
+							<div class="password-wrapper">
 								<input
-									type="checkbox"
-									class="special-input"
-									name="skills"
-									id="html"
-									value="html" />
-
-								<label
-									for="html"
-									class="special-input">
-									HTML
-								</label>
-
-								<input
-									type="checkbox"
-									class="special-input"
-									name="skills"
-									id="css"
-									value="css" />
-
-								<label
-									for="css"
-									class="special-input">
-									CSS
-								</label>
-
-								<input
-									type="checkbox"
-									class="special-input"
-									name="skills"
-									id="js"
-									value="js" />
-
-								<label
-									for="js"
-									class="special-input">
-									JavaScript
-								</label>
+									type="password"
+									id="confirm-password"
+									name="confirm-password"
+									placeholder="Confirm your password"
+									minlength="8"
+									maxlength="16"
+									autocomplete="new-password"
+									required />
+								<button
+									type="button"
+									class="toggle-password"
+									aria-label="Show password"
+									aria-pressed="false">
+									<img
+										class="svg"
+										src="./assets/eye-open.svg"
+										alt=""
+										aria-hidden="true"
+										width="32"
+										height="32" />
+								</button>
 							</div>
-						</div>
-
-						<div class="form-group">
-							<label for="reason">
-								Why do you want to join AceDev Academy? (Optional):
-							</label>
-
-							<textarea
-								id="reason"
-								name="reason"
-								placeholder="What inspired you to join AceDev Academy?"></textarea>
 							<span
 								class="error"
+								role="alert"
 								aria-live="polite"></span>
 						</div>
-
 						<div class="form-group">
-							<label for="code">Referral Code:</label>
-
-							<input
-								type="text"
-								id="code"
-								value="COMING SOON"
-								disabled />
+							<button
+								type="submit"
+								id="submitBtn">
+								Sign Up
+							</button>
 						</div>
-					</div>
-
-					<div class="step">
-						<div class="form-group">
-							<label for="password">Password:</label>
-
-							<input
-								type="password"
-								id="password"
-								name="password"
-								placeholder="Enter your password"
-								minlength="8"
-								maxlength="16"
-								autocomplete="new-password"
-								required />
-
-							<span
-								class="error"
-								aria-live="polite"></span>
+						<div>
+							<p>
+								Already have an account?
+								<a href="./login.html"> Sign in </a>
+							</p>
 						</div>
+					</form>
+				</main>
+			</div>
 
-						<div class="form-group">
-							<label for="confirm-password"> Confirm Password: </label>
+			<footer>
+				<p>© 2026 AceDev Academy</p>
 
-							<input
-								type="password"
-								id="confirm-password"
-								name="confirm-password"
-								placeholder="Confirm your password"
-								minlength="8"
-								maxlength="16"
-								autocomplete="new-password"
-								required />
-							<span
-								class="error"
-								aria-live="polite"></span>
-						</div>
-					</div>
-					<div class="form-group nav-buttons">
-						<button
-							type="button"
-							id="backBtn"
-							style="display: none">
-							Back
-						</button>
-						<button
-							type="button"
-							id="nextBtn">
-							Next
-						</button>
-						<button
-							type="submit"
-							id="submitBtn"
-							style="display: none">
-							Sign Up
-						</button>
-					</div>
-					<div>
-						<p>
-							Already have an account?
-							<a href="./login.html"> Sign in </a>
-						</p>
-					</div>
-				</fieldset>
-			</form>
-		</main>
+				<small> Built for future developers </small>
 
-		<footer>
-			<p>© 2026 AceDev Academy</p>
-			<small>Built for future developers</small>
-		</footer>
+				<p>
+					Explore additional learning resources at
+					<a
+						href="https://www.freecodecamp.org/"
+						target="_blank"
+						rel="noopener noreferrer">
+						freeCodeCamp</a
+					>.
+				</p>
 
-		<script src="./js/signup.js"></script>
+				<p>
+					<button
+						type="button"
+						id="back-to-top">
+						Go to top
+					</button>
+				</p>
+			</footer>
+		</div>
+
+		<script
+			src="./js/global.js"
+			defer></script>
+		<script
+			src="./js/signup.js"
+			defer></script>
 	</body>
 </html>

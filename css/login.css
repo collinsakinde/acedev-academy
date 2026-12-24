@@ -1,112 +1,42 @@
-* {
-	box-sizing: border-box;
-}
-body {
-	background: linear-gradient(135deg, #0a0a43, #0a524b);
-	color: #fff;
-	font-family: Georgia, sans-serif;
-	display: flex;
-	flex-direction: column;
-	min-height: 100vh;
-	flex-wrap: wrap;
-	align-items: center;
-}
-h1 {
-	text-align: center;
-}
-
-p,
-small {
+form input,
+form button {
 	display: block;
-	text-align: center;
-}
-
-label {
-	padding-left: 20px;
-	display: block;
-	text-align: left;
-}
-
-input,
-button {
 	width: 100%;
-	border: 1px solid #000;
-	border-radius: 20px;
-	height: 50px;
-	color: #222;
-	background-color: #eee;
-	padding-left: 20px;
-	padding-right: 20px;
+	font-size: clamp(0.75rem, 2vw, 1.5rem);
+	border: var(--border) solid var(--text-black);
+	border-radius: var(--spacing);
+	height: 55px;
+	color: var(--text-dark);
+	background-color: var(--font-color);
+	padding-left: var(--spacing);
+	padding-right: var(--spacing);
 }
 
-legend {
-	text-align: center;
-	margin-bottom: 30px;
+form button {
+	background-color: var(--primary-color);
+	padding: 0;
+	font-size: clamp(1rem, 2vw, 2rem);
 }
 
-header p {
-	margin-bottom: 40px;
-}
-
-fieldset {
+main {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 30px;
-	border: none;
-	width: 100%;
-}
-
-input:focus {
-	outline: none;
-	color: #222;
-	border: 1px solid #3ccddf;
-	box-shadow: 0 0 10px rgba(60, 205, 223, 0.5);
-}
-
-button {
-	background-color: #3ccddf;
-	font-size: 100%;
-	text-align: center;
-	transition:
-		transform 0.3s ease,
-		box-shadow 0.3s ease;
-}
-
-a {
-	text-decoration: none;
-	color: #3ccddf;
-}
-
-a:hover {
-	color: #3ccddfcc;
-}
-
-button:hover {
-	background-color: #3ccddfcc;
-	transform: translateY(-4px);
-	box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-}
-
-button:active {
-	background-color: #75a3a9;
-	transform: translateY(2px);
-}
-
-a:visited,
-a:active {
-	color: #75a3a9;
 }
 
 form {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 	width: min(90vw, 500px);
-	padding: 20px;
-	border-radius: 20px;
-	background: transparent;
-	box-shadow: 0 0 1px rgba(255, 255, 255, 0.7);
+	background-color: transparent;
+	padding: var(--spacing);
+	border-radius: var(--spacing);
+	border: var(--border) solid var(--off-white);
+	gap: var(--gap);
 }
 
-.form-group {
+form .form-group {
 	width: 90%;
 	max-width: 400px;
 	margin: 0 auto;
@@ -115,16 +45,61 @@ form {
 	gap: 8px;
 }
 
-ul {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-	gap: 0.6rem;
-	flex-wrap: wrap;
+form label {
+	font-size: clamp(1rem, 2vw, 2rem);
+	padding-left: var(--spacing);
+	display: block;
+	text-align: left;
 }
 
-footer {
-	margin-top: 40px;
-	text-align: center;
+form input:focus {
+	outline: var(--border) solid var(--primary-color);
+	box-shadow: 0 0 10px rgba(60, 205, 223, 0.5);
+}
+
+form input:invalid:not(:placeholder-shown) {
+	border-color: var(--text-error);
+	box-shadow: 0 0 6px rgba(255, 77, 79, 0.4);
+	outline-color: var(--text-error);
+}
+
+form .error {
+	color: var(--text-error);
+	font-size: var(--spacing);
+	text-align: left;
+	margin-top: -4px;
+	display: none;
+}
+
+form .error.show {
+	display: block;
+}
+
+form .password-wrapper {
+	position: relative;
+	width: 100%;
+}
+
+form .password-wrapper input {
+	padding-right: 3.5rem;
+}
+
+form .toggle-password {
+	position: absolute;
+	top: 50%;
+	right: 0.25rem;
+	transform: translateY(-50%);
+	width: 2.75rem;
+	height: 2.75rem;
+	border: none;
+	background: none;
+	cursor: pointer;
+	padding: 0;
+}
+
+form .toggle-password .svg {
+	display: block;
+	width: 24px;
+	height: 24px;
+	margin: 0 auto;
 }
