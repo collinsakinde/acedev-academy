@@ -2,31 +2,18 @@
 	const form = document.querySelector("form");
 	const passwordInput = document.getElementById("password");
 	const togglePassword = document.querySelector(".toggle-password");
+	const toast = document.getElementById("toast");
+	const toastMessage = toast && toast.querySelector("span");
 
-	function showError(input, message) {
-		const group = input.closest(".form-group");
-		const error = group && group.querySelector(".error");
-
-		if (error) {
-			error.textContent = message;
-			error.classList.add("show");
-			error.id = `${input.id}-error`;
-			input.setAttribute("aria-invalid", "true");
-			input.setAttribute("aria-describedby", error.id);
+	const showLoginError = message => {
+		if (window.showToast) {
+			window.showToast(message, null, 3000, "error");
+		} else if (toast && toastMessage) {
+			toastMessage.textContent = message;
+			toast.classList.add("error", "show");
+			toast.setAttribute("role", "alert");
 		}
-	}
-
-	function clearError(input) {
-		const group = input.closest(".form-group");
-		const error = group && group.querySelector(".error");
-
-		if (error) {
-			error.textContent = "";
-			error.classList.remove("show");
-			input.removeAttribute("aria-invalid");
-			input.removeAttribute("aria-describedby");
-		}
-	}
+	};
 
 	if (togglePassword && passwordInput) {
 		togglePassword.addEventListener("click", () => {
@@ -53,23 +40,22 @@
 	form.addEventListener("submit", e => {
 		e.preventDefault();
 
-		let valid = true;
+		let firstInvalid = null;
+		let firstMessage = "";
 		const fields = form.querySelectorAll("input");
 
 		fields.forEach(field => {
-			clearError(field);
-
 			if (!field.checkValidity()) {
-				showError(field, field.validationMessage);
-				valid = false;
+				if (!firstInvalid) {
+					firstInvalid = field;
+					firstMessage = field.validationMessage;
+				}
 			}
 		});
 
-		if (!valid) {
-			const firstInvalid = form.querySelector('[aria-invalid="true"]');
-			if (firstInvalid) {
-				firstInvalid.focus();
-			}
+		if (firstInvalid) {
+			showLoginError(firstMessage);
+			firstInvalid.focus();
 			return;
 		}
 
@@ -97,13 +83,13 @@
 
 		if (!user) {
 			localStorage.removeItem("currentUser");
-			showError(document.getElementById("username"), "Account not found.");
+			showLoginError("Account not found.");
 			return;
 		}
 
 		if (user.password !== password) {
 			localStorage.removeItem("currentUser");
-			showError(passwordInput, "Incorrect password.");
+			showLoginError("Incorrect password.");
 			return;
 		}
 

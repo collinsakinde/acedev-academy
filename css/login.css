@@ -63,18 +63,6 @@ form input:invalid:not(:placeholder-shown) {
 	outline-color: var(--text-error);
 }
 
-form .error {
-	color: var(--text-error);
-	font-size: var(--spacing);
-	text-align: left;
-	margin-top: -4px;
-	display: none;
-}
-
-form .error.show {
-	display: block;
-}
-
 form .password-wrapper {
 	position: relative;
 	width: 100%;

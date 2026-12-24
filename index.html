@@ -24,200 +24,253 @@
 			href="./assets/logo.svg" />
 	</head>
 
-	<body>
+	<body class="centered-page">
 		<a
 			class="skip-link"
 			href="#main-content"
 			>Skip to content
 		</a>
 
-		<nav aria-label="Main navigation">
-			<a
-				class="logo"
-				href="./index.html"
-				aria-label="AceDev home">
-				<img
-					class="svg"
-					src="./assets/logo.svg"
-					alt="AceDev Academy Logo"
-					width="36"
-					height="36" />
-			</a>
-
+		<div
+			id="toast"
+			aria-live="polite"
+			aria-atomic="true">
+			<span></span>
 			<button
-				id="menu-toggle"
 				type="button"
-				aria-label="Open navigation"
-				aria-controls="nav-list"
-				aria-expanded="false">
-				<img
-					class="svg"
-					src="./assets/menu-open.svg"
-					alt=""
-					aria-hidden="true"
-					width="32"
-					height="32" />
+				id="toast-close"
+				aria-label="Dismiss notification"
+				disabled>
+				×
 			</button>
+		</div>
 
-			<ul
-				id="nav-list"
-				role="list">
-				<li>
-					<a
-						href="./index.html"
-						aria-current="page"
-						>Home
-					</a>
-				</li>
-
-				<li class="auth-only">
-					<a href="./dashboard.html">Dashboard</a>
-				</li>
-
-				<li class="guest-only">
-					<a href="./login.html">Login</a>
-				</li>
-
-				<li class="guest-only">
-					<a
-						href="./signup.html"
-						class="btn-primary"
-						>Sign up
-					</a>
-				</li>
-			</ul>
-		</nav>
-
-		<header>
-			<h1>AceDev Academy</h1>
-
-			<p>
-				Learn modern development through real projects and practical lessons.
-			</p>
-		</header>
-
-		<main id="main-content">
-			<section class="hero container">
-				<h2>Master Modern Development</h2>
-
-				<p>
-					Learn frontend, backend, and fullstack development through real-world
-					projects.
-				</p>
-
-				<p>
-					Build portfolio-quality projects, earn certificates, and become
-					job-ready with practical lessons.
-				</p>
-
+		<div class="page-wrapper">
+			<nav aria-label="Main navigation">
 				<a
-					href="./signup.html"
-					class="btn-primary">
-					Start Learning
+					class="logo"
+					href="./index.html"
+					aria-label="AceDev home">
+					<img
+						class="svg"
+						src="./assets/logo.svg"
+						alt="AceDev Academy Logo"
+						width="36"
+						height="36" />
 				</a>
-			</section>
 
-			<section class="container">
-				<h2>Features</h2>
-
-				<div class="features">
-					<article class="feature">
-						<h3>Frontend Development</h3>
-
-						<p>
-							Learn HTML, CSS, JavaScript, responsive design, and UI
-							architecture.
-						</p>
-					</article>
-
-					<article class="feature">
-						<h3>Backend Development</h3>
-
-						<p>
-							Learn backend engineering with Python, APIs, databases,
-							authentication and server logic
-						</p>
-					</article>
-
-					<article class="feature">
-						<h3>Full-Stack Development</h3>
-
-						<p>
-							Learn frontend and backend technologies and concepts, and
-							integrate frontend projects into professional full-stack projects.
-						</p>
-					</article>
-				</div>
-			</section>
-
-			<section class="container">
-				<h2>How Learning Works</h2>
-
-				<ol class="learning-process">
-					<li class="process">
-						<h3>Learn the Fundamentals</h3>
-						<p>
-							Build a strong foundation by understanding programming concepts,
-							tools, and technologies through structured lessons.
-						</p>
-					</li>
-
-					<li class="process">
-						<h3>Apply Your Knowledge</h3>
-						<p>
-							Strengthen your understanding through practical exercises,
-							problem-solving, and progressively challenging projects.
-						</p>
-					</li>
-
-					<li class="process">
-						<h3>Demonstrate Your Skills</h3>
-						<p>
-							Put your knowledge to the test by building substantial projects
-							that demonstrate your practical abilities.
-						</p>
-					</li>
-				</ol>
-			</section>
-
-			<section class="cta container">
-				<h2>Ready To Start Building?</h2>
-
-				<p>Join AceDev Academy today.</p>
-
-				<a
-					href="./signup.html"
-					class="btn-primary">
-					Create Account
-				</a>
-			</section>
-		</main>
-
-		<footer>
-			<p>© 2026 AceDev Academy</p>
-
-			<small> Built for future developers </small>
-
-			<p>
-				Explore additional learning resources at
-				<a
-					href="https://www.freecodecamp.org/"
-					target="_blank"
-					rel="noopener noreferrer">
-					freeCodeCamp</a
-				>.
-			</p>
-
-			<p>
 				<button
+					id="menu-toggle"
 					type="button"
-					id="back-to-top">
-					Go to top
+					aria-label="Open navigation"
+					aria-controls="nav-list"
+					aria-expanded="false">
+					<img
+						class="svg"
+						src="./assets/menu-open.svg"
+						alt=""
+						aria-hidden="true"
+						width="32"
+						height="32" />
 				</button>
-			</p>
-		</footer>
+
+				<ul
+					id="nav-list"
+					role="list">
+					<li>
+						<a
+							href="./index.html"
+							aria-current="page"
+							>Home
+						</a>
+					</li>
+
+					<li class="auth-only">
+						<a href="./dashboard.html">Dashboard</a>
+					</li>
+
+					<li class="guest-only">
+						<a href="./login.html">Login</a>
+					</li>
+
+					<li class="guest-only">
+						<a
+							href="./signup.html"
+							class="btn-primary"
+							>Sign up
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<div class="page-center">
+				<header class="guest-only">
+					<h1>AceDev Academy</h1>
+
+					<p>
+						Learn modern development through real projects and practical
+						lessons.
+					</p>
+				</header>
+
+				<header class="auth-only">
+					<h1 id="home-greeting">Welcome back!</h1>
+
+					<p>Your learning space at AceDev Academy.</p>
+				</header>
+
+				<main id="main-content">
+					<div class="guest-only">
+						<section class="hero container">
+							<h2>Master Modern Development</h2>
+
+							<p>
+								Learn frontend, backend, and fullstack development through
+								real-world projects.
+							</p>
+
+							<p>
+								Build portfolio-quality projects, earn certificates, and
+								become job-ready with practical lessons.
+							</p>
+
+							<a
+								href="./signup.html"
+								class="btn-primary">
+								Start Learning
+							</a>
+						</section>
+
+						<section class="container">
+							<h2>Features</h2>
+
+							<div class="features">
+								<article class="feature">
+									<h3>Frontend Development</h3>
+
+									<p>
+										Learn HTML, CSS, JavaScript, responsive design, and UI
+										architecture.
+									</p>
+								</article>
+
+								<article class="feature">
+									<h3>Backend Development</h3>
+
+									<p>
+										Learn backend engineering with Python, APIs, databases,
+										authentication and server logic
+									</p>
+								</article>
+
+								<article class="feature">
+									<h3>Full-Stack Development</h3>
+
+									<p>
+										Learn frontend and backend technologies and concepts, and
+										integrate frontend projects into professional full-stack
+										projects.
+									</p>
+								</article>
+							</div>
+						</section>
+
+						<section class="container">
+							<h2>How Learning Works</h2>
+
+							<ol class="learning-process">
+								<li class="process">
+									<h3>Learn the Fundamentals</h3>
+									<p>
+										Build a strong foundation by understanding programming
+										concepts, tools, and technologies through structured
+										lessons.
+									</p>
+								</li>
+
+								<li class="process">
+									<h3>Apply Your Knowledge</h3>
+									<p>
+										Strengthen your understanding through practical exercises,
+										problem-solving, and progressively challenging projects.
+									</p>
+								</li>
+
+								<li class="process">
+									<h3>Demonstrate Your Skills</h3>
+									<p>
+										Put your knowledge to the test by building substantial
+										projects that demonstrate your practical abilities.
+									</p>
+								</li>
+							</ol>
+						</section>
+
+						<section class="cta container">
+							<h2>Ready To Start Building?</h2>
+
+							<p>Join AceDev Academy today.</p>
+
+							<a
+								href="./signup.html"
+								class="btn-primary">
+								Create Account
+							</a>
+						</section>
+					</div>
+
+					<div class="auth-only">
+						<section class="dashboard-card">
+							<h2>Account</h2>
+							<p id="home-dashboard-greeting"></p>
+
+							<a
+								href="./dashboard.html"
+								class="btn-primary">
+								Open Dashboard
+							</a>
+
+							<button
+								type="button"
+								id="home-logout-btn"
+								class="btn-primary">
+								Log out
+							</button>
+						</section>
+					</div>
+				</main>
+			</div>
+
+			<footer>
+				<p>© 2026 AceDev Academy</p>
+
+				<small> Built for future developers </small>
+
+				<p>
+					Explore additional learning resources at
+					<a
+						href="https://www.freecodecamp.org/"
+						target="_blank"
+						rel="noopener noreferrer">
+						freeCodeCamp</a
+					>.
+				</p>
+
+				<p>
+					<button
+						type="button"
+						id="back-to-top">
+						Go to top
+					</button>
+				</p>
+			</footer>
+		</div>
+
 		<script
 			src="./js/global.js"
+			defer></script>
+		<script
+			src="./js/index.js"
 			defer></script>
 	</body>
 </html>

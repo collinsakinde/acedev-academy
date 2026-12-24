@@ -1,31 +1,18 @@
 (() => {
 	const form = document.querySelector("form");
 	const toggleButtons = document.querySelectorAll(".toggle-password");
+	const toast = document.getElementById("toast");
+	const toastMessage = toast && toast.querySelector("span");
 
-	function showError(input, message) {
-		const group = input.closest(".form-group");
-		const error = group && group.querySelector(".error");
-
-		if (error) {
-			error.textContent = message;
-			error.classList.add("show");
-			error.id = `${input.id}-error`;
-			input.setAttribute("aria-invalid", "true");
-			input.setAttribute("aria-describedby", error.id);
+	const showSignupError = message => {
+		if (window.showToast) {
+			window.showToast(message, null, 3000, "error");
+		} else if (toast && toastMessage) {
+			toastMessage.textContent = message;
+			toast.classList.add("error", "show");
+			toast.setAttribute("role", "alert");
 		}
-	}
-
-	function clearError(input) {
-		const group = input.closest(".form-group");
-		const error = group && group.querySelector(".error");
-
-		if (error) {
-			error.textContent = "";
-			error.classList.remove("show");
-			input.removeAttribute("aria-invalid");
-			input.removeAttribute("aria-describedby");
-		}
-	}
+	};
 
 	toggleButtons.forEach(button => {
 		const wrapper = button.closest(".password-wrapper");
@@ -57,32 +44,31 @@
 	form.addEventListener("submit", e => {
 		e.preventDefault();
 
-		let valid = true;
-		const fields = form.querySelectorAll("input");
 		const passwordInput = document.getElementById("password");
+		const fields = form.querySelectorAll("input");
+		let firstInvalid = null;
+		let firstMessage = "";
 
 		fields.forEach(field => {
-			clearError(field);
+			if (firstInvalid) return;
 
 			if (field.id === "confirm-password") {
 				if (field.value !== passwordInput.value) {
-					showError(field, "Passwords do not match.");
-					valid = false;
+					firstInvalid = field;
+					firstMessage = "Passwords do not match.";
 				}
 				return;
 			}
 
 			if (!field.checkValidity()) {
-				showError(field, field.validationMessage);
-				valid = false;
+				firstInvalid = field;
+				firstMessage = field.validationMessage;
 			}
 		});
 
-		if (!valid) {
-			const firstInvalid = form.querySelector('[aria-invalid="true"]');
-			if (firstInvalid) {
-				firstInvalid.focus();
-			}
+		if (firstInvalid) {
+			showSignupError(firstMessage);
+			firstInvalid.focus();
 			return;
 		}
 
@@ -114,12 +100,14 @@
 		);
 
 		if (usernameExists) {
-			showError(document.getElementById("username"), "Username already exists.");
+			showSignupError("Username already exists.");
+			document.getElementById("username").focus();
 			return;
 		}
 
 		if (emailExists) {
-			showError(document.getElementById("email"), "Email already exists.");
+			showSignupError("Email already exists.");
+			document.getElementById("email").focus();
 			return;
 		}
 

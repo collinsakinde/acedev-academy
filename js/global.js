@@ -19,7 +19,8 @@
 	const hideToast = () => {
 		clearTimeout(toastTimer);
 		if (toast) {
-			toast.classList.remove("show");
+			toast.classList.remove("show", "error");
+			toast.removeAttribute("role");
 		}
 		if (toastClose) {
 			toastClose.disabled = true;
@@ -32,9 +33,16 @@
 	};
 
 	if (toast && toastMessage) {
-		window.showToast = (message, onDone, duration = 2500) => {
+		window.showToast = (message, onDone = null, duration = 2500, type = "success") => {
+			const isError = type === "error";
 			toastMessage.textContent = message;
-			toastOnDone = onDone || null;
+			toastOnDone = onDone;
+			toast.classList.toggle("error", isError);
+			if (isError) {
+				toast.setAttribute("role", "alert");
+			} else {
+				toast.removeAttribute("role");
+			}
 			toast.classList.add("show");
 			if (toastClose) {
 				toastClose.disabled = false;
