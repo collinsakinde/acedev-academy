@@ -151,13 +151,13 @@
 			button.setAttribute("aria-pressed", "false");
 		});
 
-		// Let the success toast display before redirecting to the dashboard.
+		// Let the success toast display, then replace() so Back cannot return to the sign-up form.
 		if (window.showToast) {
 			window.showToast("Account created successfully!", () => {
-				window.location.href = "./dashboard.html";
+				window.location.replace("./dashboard.html");
 			});
 		} else {
-			window.location.href = "./dashboard.html";
+			window.location.replace("./dashboard.html");
 		}
 	});
 })();

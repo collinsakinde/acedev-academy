@@ -34,8 +34,7 @@ Authentication is simulated entirely in the browser with `localStorage` (`users`
 ├── css/
 │   ├── global.css         # Tokens, layout, nav, toast, buttons
 │   ├── index.css          # Home sections
-│   ├── forms.css          # Shared sign-in/sign-up form
-│   └── dashboard.css      # Dashboard main alignment
+│   └── forms.css          # Shared sign-in/sign-up form
 └── js/
     ├── global.js          # Session class, toast, menu, back-to-top
     ├── index.js           # Logged-in home greeting and logout

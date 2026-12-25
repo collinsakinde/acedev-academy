@@ -105,15 +105,16 @@
 			return;
 		}
 
-		// Successful login establishes the prototype session, then lets the welcome toast finish before redirecting.
+		// Successful login establishes the prototype session, then lets the welcome toast finish
+		// before replace() navigates so Back cannot return to the sign-in form while logged in.
 		localStorage.setItem("currentUser", JSON.stringify(user));
 
 		if (window.showToast) {
 			window.showToast(`Welcome back, ${user.name}!`, () => {
-				window.location.href = "./dashboard.html";
+				window.location.replace("./dashboard.html");
 			});
 		} else {
-			window.location.href = "./dashboard.html";
+			window.location.replace("./dashboard.html");
 		}
 	});
 })();

@@ -26,17 +26,18 @@
 			greeting.textContent = `Welcome, ${user.name}!`;
 		}
 
-		// Clear the prototype session, then let the logout toast finish before returning to sign-in.
+		// Clear the prototype session, then let the logout toast finish before replace()
+		// returns to sign-in so Back cannot bounce to the guarded dashboard.
 		if (logoutBtn) {
 			logoutBtn.addEventListener("click", () => {
 				localStorage.removeItem("currentUser");
 
 				if (window.showToast) {
 					window.showToast("You have been logged out.", () => {
-						window.location.href = "./login.html";
+						window.location.replace("./login.html");
 					});
 				} else {
-					window.location.href = "./login.html";
+					window.location.replace("./login.html");
 				}
 			});
 		}

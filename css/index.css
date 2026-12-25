@@ -8,14 +8,7 @@ header {
 	padding: var(--spacing);
 }
 
-/*MAIN*/
-
-main {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	padding: 0;
-}
+/* Shared <main> centering lives in global.css (.page-center > main). */
 
 /*Shared Layout Container
   Full width plus vertical padding gives each home section consistent spacing. */

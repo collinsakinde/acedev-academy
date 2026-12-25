@@ -1,7 +1,8 @@
 /* Shared sign-in and sign-up form styling; both pages load this single sheet after global.css
    because their form layout, inputs, validation states, and password toggles are identical.
-   All selectors are prefixed with "form" to prevent these full-width/55px input rules
-   from leaking onto global utility buttons (#menu-toggle, #back-to-top, #toast-close). */
+   Form selectors are prefixed with "form" to prevent these full-width/55px input rules
+   from leaking onto global utility buttons (#menu-toggle, #back-to-top, #toast-close).
+   Shared <main> centering lives in global.css (.page-center > main). */
 form input,
 form button {
 	display: block;
@@ -20,12 +21,6 @@ form button {
 	background-color: var(--primary-color);
 	padding: 0;
 	font-size: clamp(1rem, 2vw, 2rem);
-}
-
-main {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
 }
 
 form {

@@ -74,8 +74,12 @@ body.centered-page {
 }
 
 /* Flex centering shrinks children to fit-content; forcing full width prevents the home page's
-   .container sections from collapsing to intrinsic text width, while inner divs re-center their contents. */
+   .container sections from collapsing to intrinsic text width, while inner divs re-center their contents.
+   Single shared centering rule for <main> across all centered-page layouts (home, auth, dashboard). */
 .page-center > main {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 	width: 100%;
 }
 
