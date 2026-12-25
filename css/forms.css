@@ -1,4 +1,5 @@
-/* Sign-in form styling, kept parallel to signup.css so shared form rules stay predictable.
+/* Shared sign-in and sign-up form styling; both pages load this single sheet after global.css
+   because their form layout, inputs, validation states, and password toggles are identical.
    All selectors are prefixed with "form" to prevent these full-width/55px input rules
    from leaking onto global utility buttons (#menu-toggle, #back-to-top, #toast-close). */
 form input,

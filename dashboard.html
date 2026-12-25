@@ -21,6 +21,11 @@
 		<link
 			rel="icon"
 			href="./assets/logo.svg" />
+
+		<!-- Blocking head script: checks the local session before <body> parses so guests
+		     redirect without seeing the dashboard; global.js still initializes deferred UI. -->
+		<script
+			src="./js/dashboard.js"></script>
 	</head>
 
 	<!-- centered-page activates the shared full-height .page-wrapper / .page-center layout. -->
@@ -105,13 +110,17 @@
 			</nav>
 
 			<div class="page-center">
-				<!-- Vertical padding here adds breathing room above the footer without offsetting the sticky nav. -->
-				<header>
+				<!-- Vertical padding here adds breathing room above the footer without offsetting the sticky nav.
+				     .auth-only hides dashboard content by default until global.js adds body.is-logged-in,
+				     acting as a CSS safety net alongside the blocking guard in <head>. -->
+				<header class="auth-only">
 					<h1>Dashboard</h1>
 					<p>Your learning space at AceDev Academy.</p>
 				</header>
-				<main id="main-content">
-					<!-- js/dashboard.js redirects to login.html when there is no valid currentUser. -->
+				<main
+					id="main-content"
+					class="auth-only">
+					<!-- The blocking js/dashboard.js guard redirects to login.html before this section can render for guests. -->
 					<section class="dashboard-card">
 						<h2>Account</h2>
 						<p id="dashboard-greeting"></p>
@@ -150,12 +159,10 @@
 			</footer>
 		</div>
 
-		<!-- global.js runs first to set is-logged-in and define showToast; dashboard.js renders greeting and logout. -->
+		<!-- global.js runs deferred to set is-logged-in and define showToast; dashboard.js
+		     already guarded in <head> and renders greeting/logout on DOMContentLoaded. -->
 		<script
 			src="./js/global.js"
-			defer></script>
-		<script
-			src="./js/dashboard.js"
 			defer></script>
 	</body>
 </html>

@@ -34,15 +34,14 @@ Authentication is simulated entirely in the browser with `localStorage` (`users`
 ├── css/
 │   ├── global.css         # Tokens, layout, nav, toast, buttons
 │   ├── index.css          # Home sections
-│   ├── login.css          # Sign-in form
-│   ├── signup.css         # Sign-up form
+│   ├── forms.css          # Shared sign-in/sign-up form
 │   └── dashboard.css      # Dashboard main alignment
 └── js/
     ├── global.js          # Session class, toast, menu, back-to-top
     ├── index.js           # Logged-in home greeting and logout
     ├── login.js           # Sign-in validation and flow
     ├── signup.js          # Sign-up validation and flow
-    └── dashboard.js       # Dashboard greeting and logout
+    └── dashboard.js       # Head session guard, greeting and logout
 ```
 
 ## Running Locally
