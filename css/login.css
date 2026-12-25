@@ -1,3 +1,6 @@
+/* Sign-in form styling, kept parallel to signup.css so shared form rules stay predictable.
+   All selectors are prefixed with "form" to prevent these full-width/55px input rules
+   from leaking onto global utility buttons (#menu-toggle, #back-to-top, #toast-close). */
 form input,
 form button {
 	display: block;
@@ -52,6 +55,7 @@ form label {
 	text-align: left;
 }
 
+/* Highlight focus and only flag invalid fields the user has already typed into (:placeholder-shown). */
 form input:focus {
 	outline: var(--border) solid var(--primary-color);
 	box-shadow: 0 0 10px rgba(60, 205, 223, 0.5);
@@ -63,6 +67,8 @@ form input:invalid:not(:placeholder-shown) {
 	outline-color: var(--text-error);
 }
 
+/* The eye button sits inside the input: relative wrapper + absolute toggle + right padding
+   on the input so typed characters never run underneath the icon. */
 form .password-wrapper {
 	position: relative;
 	width: 100%;

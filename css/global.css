@@ -1,4 +1,6 @@
-/*RESET & VARIABLES*/
+/*RESET & VARIABLES
+  Shared tokens centralize colors, spacing, and borders across all pages so the site stays consistent.
+  Global box-sizing: border-box makes widths include padding and borders, avoiding overflow. */
 
 * {
 	box-sizing: border-box;
@@ -18,8 +20,11 @@
 	--border: 1px;
 }
 
-/*BASE - html / body*/
+/*BASE - html / body
+  The default body flex layout suits the scrolling home page; centered-page switches to a full-height
+  wrapper layout shared by login, signup, and dashboard so their content centers above the footer. */
 
+/* scroll-padding-top keeps anchor targets (like #main-content) below the sticky nav. */
 html {
 	scroll-behavior: smooth;
 	scroll-padding-top: clamp(3.5rem, 4vw, 4.5rem);
@@ -56,6 +61,8 @@ body.centered-page {
 	flex: 0 0 auto;
 }
 
+/* .page-wrapper fills at least one viewport; .page-center grows to push the footer to the bottom.
+   Vertical padding gives the centered form breathing room above the footer without offsetting the sticky nav. */
 .page-center {
 	flex: 1;
 	display: flex;
@@ -66,6 +73,8 @@ body.centered-page {
 	padding: var(--gap) var(--spacing);
 }
 
+/* Flex centering shrinks children to fit-content; forcing full width prevents the home page's
+   .container sections from collapsing to intrinsic text width, while inner divs re-center their contents. */
 .page-center > main {
 	width: 100%;
 }
@@ -77,6 +86,7 @@ body.centered-page {
 	width: 100%;
 }
 
+/* Shared by the logged-in home view and dashboard.html, so it lives in global CSS. */
 .dashboard-card {
 	display: flex;
 	flex-direction: column;
@@ -88,7 +98,8 @@ body.centered-page {
 	border-radius: var(--spacing);
 }
 
-/*GLOBAL TYPOGRAPHY & LINKS*/
+/*GLOBAL TYPOGRAPHY & LINKS
+  clamp() sizes scale fluidly between mobile and desktop; max-width: 60ch keeps paragraphs readable. */
 
 h1 {
 	font-size: clamp(2.5rem, 8vw, 5.5rem);
@@ -138,6 +149,8 @@ nav a[aria-current="page"]:not(.btn-primary) {
 	text-underline-offset: var(--gap-sm);
 }
 
+/* Session-aware UI visibility driven by body.is-logged-in from js/global.js.
+   This only hides or shows interface elements; it is not access control or real authorization. */
 body:not(.is-logged-in) .auth-only {
 	display: none;
 }
@@ -146,6 +159,7 @@ body.is-logged-in .guest-only {
 	display: none;
 }
 
+/* Off-screen until focused so keyboard users can jump straight to #main-content. */
 .skip-link {
 	position: absolute;
 	left: var(--spacing);
@@ -161,8 +175,9 @@ body.is-logged-in .guest-only {
 	top: var(--gap-sm);
 }
 
-/*GLOBAL COMPONENTS - Buttons*/
-
+/*GLOBAL COMPONENTS - Buttons
+  width/height: auto keep utility buttons (#menu-toggle, #back-to-top, #toast-close) from inheriting
+  the full-width 55px form input sizing defined in the login/signup stylesheets. */
 .btn-primary,
 button {
 	display: inline-block;
@@ -178,8 +193,8 @@ button {
 		transform 0.3s ease;
 }
 
-/*NAV*/
-
+/*NAV
+  Sticky translucent bar stays visible while scrolling; below 58rem it switches to a JS-driven menu. */
 nav {
 	display: flex;
 	align-items: center;
@@ -219,6 +234,7 @@ nav a {
 	border-radius: var(--spacing);
 }
 
+/* Override generic nav a padding and global button width so the Sign up pill fits the nav bar. */
 nav .btn-primary {
 	display: inline-block;
 	width: auto !important;
@@ -238,8 +254,8 @@ nav .btn-primary {
 	height: clamp(1rem, 12vw, 3.5rem);
 }
 
-/*Nav Menu Toggle*/
-
+/*Nav Menu Toggle
+  Hidden on desktop and revealed at the mobile breakpoint; auto sizing protects the white menu SVG. */
 #menu-toggle {
 	display: none;
 	width: auto;
@@ -276,6 +292,7 @@ footer {
 	background-color: #0a0a4322;
 }
 
+/* A real button (not an "#" link) lets js/global.js scroll to top and move focus to the h1. */
 #back-to-top {
 	width: auto;
 	height: auto;
@@ -292,6 +309,8 @@ footer {
 	text-decoration: underline;
 }
 
+/* Fixed top-center notification: the top clamp clears the sticky nav at all viewport sizes.
+   Hidden state uses opacity: 0 and pointer-events: none so it is invisible and non-interactive until .show. */
 #toast {
 	position: fixed;
 	top: clamp(5.5rem, 8vh, 6.5rem);
@@ -322,6 +341,7 @@ footer {
 	transform: translateX(-50%) translateY(0);
 }
 
+/* Error toasts get a red border to distinguish them from success messages. */
 #toast.error {
 	border-color: var(--text-error);
 }
@@ -344,15 +364,16 @@ footer {
 	cursor: pointer;
 }
 
-/*STATES & ACCESSIBILITY*/
+/*STATES & ACCESSIBILITY
+  Visible focus rings appear only for keyboard navigation, preserving pointer-based aesthetics. */
 
 :focus-visible {
 	outline: var(--border) solid var(--primary-color);
 	outline-offset: var(--border);
 }
 
-/*HOVER STATES*/
-
+/*HOVER STATES
+  Gated on hover capability so touch devices do not keep sticky hover effects after tapping. */
 @media (hover: hover) {
 	a:hover:not(.btn-primary) {
 		color: var(--font-color);
@@ -368,8 +389,8 @@ footer {
 	}
 }
 
-/*RESPONSIVE - Mobile Nav*/
-
+/*RESPONSIVE - Mobile Nav
+  The 58rem threshold is mirrored by window.matchMedia in js/global.js to reset open menu state. */
 @media (max-width: 58rem) {
 	#menu-toggle {
 		display: block;

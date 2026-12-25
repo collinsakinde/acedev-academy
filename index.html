@@ -12,6 +12,7 @@
 
 		<title>AceDev Academy</title>
 
+		<!-- global.css loads first so shared tokens and layout can be overridden by page styles. -->
 		<link
 			rel="stylesheet"
 			href="./css/global.css" />
@@ -24,6 +25,7 @@
 			href="./assets/logo.svg" />
 	</head>
 
+	<!-- centered-page lets .page-wrapper control the full-height layout shared by the auth/dashboard pages. -->
 	<body class="centered-page">
 		<a
 			class="skip-link"
@@ -31,6 +33,7 @@
 			>Skip to content
 		</a>
 
+		<!-- Shared toast lives outside .page-wrapper; #toast-close starts disabled while hidden. -->
 		<div
 			id="toast"
 			aria-live="polite"
@@ -45,7 +48,9 @@
 			</button>
 		</div>
 
+		<!-- .page-wrapper fills the viewport; nav and footer stay at the edges while .page-center flexes. -->
 		<div class="page-wrapper">
+			<!-- .auth-only and .guest-only are toggled by body.is-logged-in from js/global.js (UI only). -->
 			<nav aria-label="Main navigation">
 				<a
 					class="logo"
@@ -104,6 +109,7 @@
 			</nav>
 
 			<div class="page-center">
+				<!-- Guest header and marketing sections are hidden when the local session exists. -->
 				<header class="guest-only">
 					<h1>AceDev Academy</h1>
 
@@ -113,13 +119,16 @@
 					</p>
 				</header>
 
+				<!-- Logged-in heading populated with the user's name by js/index.js. -->
 				<header class="auth-only">
 					<h1 id="home-greeting">Welcome back!</h1>
 
 					<p>Your learning space at AceDev Academy.</p>
 				</header>
 
+				<!-- One main (and one #main-content skip target) shared by both guest and member views. -->
 				<main id="main-content">
+					<!-- Guest marketing content. -->
 					<div class="guest-only">
 						<section class="hero container">
 							<h2>Master Modern Development</h2>
@@ -219,6 +228,7 @@
 						</section>
 					</div>
 
+					<!-- Personalized dashboard card shown instead of marketing copy to logged-in users. -->
 					<div class="auth-only">
 						<section class="dashboard-card">
 							<h2>Account</h2>
@@ -266,6 +276,7 @@
 			</footer>
 		</div>
 
+		<!-- global.js runs first to set is-logged-in and define showToast; index.js then personalizes the member view. -->
 		<script
 			src="./js/global.js"
 			defer></script>

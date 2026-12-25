@@ -1,3 +1,7 @@
+// Sign-in flow: password visibility, client-side validation, and localStorage-backed prototype login.
+// Validation and credential errors are shown in the shared #toast rather than inline under fields.
+// Credentials are plaintext in localStorage; this is a UI prototype, not secure authentication.
+
 (() => {
 	const form = document.querySelector("form");
 	const passwordInput = document.getElementById("password");
@@ -5,6 +9,8 @@
 	const toast = document.getElementById("toast");
 	const toastMessage = toast && toast.querySelector("span");
 
+	// Prefer the shared toast API from global.js; fall back to direct DOM updates if it is unavailable.
+	// Error toasts use a longer 3s duration and type="error" for role="alert" + red border styling.
 	const showLoginError = message => {
 		if (window.showToast) {
 			window.showToast(message, null, 3000, "error");
@@ -15,6 +21,7 @@
 		}
 	};
 
+	// Toggle password type and keep the eye icon and ARIA state synchronized with the new visibility.
 	if (togglePassword && passwordInput) {
 		togglePassword.addEventListener("click", () => {
 			const isVisible = passwordInput.type === "text";
@@ -38,8 +45,10 @@
 	if (!form) return;
 
 	form.addEventListener("submit", e => {
+		// The form uses novalidate so custom messages can be routed through the toast consistently.
 		e.preventDefault();
 
+		// Report only the first invalid field's message and move focus there for keyboard users.
 		let firstInvalid = null;
 		let firstMessage = "";
 		const fields = form.querySelectorAll("input");
@@ -62,6 +71,7 @@
 		const login = document.getElementById("username").value.trim();
 		const password = passwordInput.value;
 
+		// Guard against missing, non-array, or corrupted user data in localStorage.
 		let users = [];
 		try {
 			users = JSON.parse(localStorage.getItem("users")) || [];
@@ -72,6 +82,7 @@
 			users = [];
 		}
 
+		// Accept either username or email, case-insensitively; null-guard each entry.
 		const user = users.find(
 			u =>
 				u &&
@@ -81,6 +92,7 @@
 						u.email.toLowerCase() === login.toLowerCase()))
 		);
 
+		// Clear a stale session only when credentials fail, not when the form is merely invalid.
 		if (!user) {
 			localStorage.removeItem("currentUser");
 			showLoginError("Account not found.");
@@ -93,6 +105,7 @@
 			return;
 		}
 
+		// Successful login establishes the prototype session, then lets the welcome toast finish before redirecting.
 		localStorage.setItem("currentUser", JSON.stringify(user));
 
 		if (window.showToast) {

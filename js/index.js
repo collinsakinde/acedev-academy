@@ -1,6 +1,11 @@
+// Home page session behavior: personalize the logged-in view and handle logout from the home card.
+// Guest marketing content is hidden by CSS (.guest-only) when global.js sets body.is-logged-in.
+
 (() => {
+	// Nothing to personalize for visitors; leave the static marketing page untouched.
 	if (!document.body.classList.contains("is-logged-in")) return;
 
+	// Safe parse because localStorage may hold corrupted JSON even when the session class is set.
 	let user = null;
 	try {
 		user = JSON.parse(localStorage.getItem("currentUser"));
@@ -8,6 +13,7 @@
 		user = null;
 	}
 
+	// Fall back to "there" if an older or partial user record has no name string.
 	const name = user && typeof user.name === "string" ? user.name : "there";
 
 	const greeting = document.getElementById("home-greeting");
@@ -20,6 +26,7 @@
 		cardGreeting.textContent = `Welcome, ${name}!`;
 	}
 
+	// Reload rather than redirect so global.js recomputes body.is-logged-in and restores the guest view/nav.
 	const logoutBtn = document.getElementById("home-logout-btn");
 	if (logoutBtn) {
 		logoutBtn.addEventListener("click", () => {

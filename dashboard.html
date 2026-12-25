@@ -10,6 +10,7 @@
 			content="Your AceDev Academy learning dashboard" />
 		<title>Dashboard</title>
 
+		<!-- global.css loads first; dashboard.css only aligns main, while .dashboard-card is shared globally. -->
 		<link
 			rel="stylesheet"
 			href="./css/global.css" />
@@ -22,6 +23,7 @@
 			href="./assets/logo.svg" />
 	</head>
 
+	<!-- centered-page activates the shared full-height .page-wrapper / .page-center layout. -->
 	<body class="centered-page">
 		<a
 			class="skip-link"
@@ -29,6 +31,7 @@
 			>Skip to content
 		</a>
 
+		<!-- Shared toast used for logout feedback; close is disabled while hidden. -->
 		<div
 			id="toast"
 			aria-live="polite"
@@ -43,7 +46,9 @@
 			</button>
 		</div>
 
+		<!-- .page-wrapper pins nav and footer to the edges; .page-center centers the card vertically. -->
 		<div class="page-wrapper">
+			<!-- .auth-only and .guest-only are toggled by body.is-logged-in from js/global.js (UI only). -->
 			<nav aria-label="Main navigation">
 				<a
 					class="logo"
@@ -100,11 +105,13 @@
 			</nav>
 
 			<div class="page-center">
+				<!-- Vertical padding here adds breathing room above the footer without offsetting the sticky nav. -->
 				<header>
 					<h1>Dashboard</h1>
 					<p>Your learning space at AceDev Academy.</p>
 				</header>
 				<main id="main-content">
+					<!-- js/dashboard.js redirects to login.html when there is no valid currentUser. -->
 					<section class="dashboard-card">
 						<h2>Account</h2>
 						<p id="dashboard-greeting"></p>
@@ -143,6 +150,7 @@
 			</footer>
 		</div>
 
+		<!-- global.js runs first to set is-logged-in and define showToast; dashboard.js renders greeting and logout. -->
 		<script
 			src="./js/global.js"
 			defer></script>

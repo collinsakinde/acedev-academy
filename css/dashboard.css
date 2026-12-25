@@ -1,3 +1,5 @@
+/* Dashboard-specific main alignment; the shared .dashboard-card lives in css/global.css
+   so the logged-in home view and dashboard.html use the same card component. */
 main {
 	display: flex;
 	flex-direction: column;

@@ -10,6 +10,7 @@
 			content="Sign in to AceDev Academy to continue from where you stopped" />
 		<title>Sign in</title>
 
+		<!-- global.css loads first so shared tokens and layout can be overridden by page styles. -->
 		<link
 			rel="stylesheet"
 			href="./css/global.css" />
@@ -23,6 +24,7 @@
 			href="./assets/logo.svg" />
 	</head>
 
+	<!-- centered-page activates the shared full-height .page-wrapper / .page-center layout. -->
 	<body class="centered-page">
 		<a
 			class="skip-link"
@@ -30,6 +32,7 @@
 			>Skip to content
 		</a>
 
+		<!-- Shared toast for both errors (role="alert" added by JS) and success messages; close is disabled while hidden. -->
 		<div
 			id="toast"
 			aria-live="polite"
@@ -44,7 +47,9 @@
 			</button>
 		</div>
 
+		<!-- .page-wrapper pins nav and footer to the edges; .page-center centers the form vertically. -->
 		<div class="page-wrapper">
+			<!-- .auth-only and .guest-only are toggled by body.is-logged-in from js/global.js (UI only). -->
 			<nav aria-label="Main navigation">
 				<a
 					class="logo"
@@ -101,11 +106,13 @@
 			</nav>
 
 			<div class="page-center">
+				<!-- Vertical padding here adds breathing room above the footer without offsetting the sticky nav. -->
 				<header>
 					<h1>Sign in</h1>
 					<p>Sign in to AceDev Academy to continue learning.</p>
 				</header>
 				<main id="main-content">
+					<!-- novalidate lets js/login.js show a single validation message in #toast and focus the field. -->
 					<form novalidate>
 						<div class="form-group">
 							<label for="username">Username</label>
@@ -121,6 +128,7 @@
 						<div class="form-group">
 							<label for="password">Password</label>
 
+							<!-- Relative wrapper positions the eye button inside the input's reserved right padding. -->
 							<div class="password-wrapper">
 								<input
 									type="password"
@@ -189,6 +197,7 @@
 			</footer>
 		</div>
 
+		<!-- global.js runs first to define showToast; login.js handles validation, password toggle, and redirect. -->
 		<script
 			src="./js/global.js"
 			defer></script>

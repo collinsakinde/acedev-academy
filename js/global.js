@@ -1,4 +1,9 @@
+// Shared behavior for every page: session state, toast notifications, mobile nav, and back-to-top.
+// Wrapped in an IIFE so helpers stay private; window.showToast is the only intentional global.
+// The session is a browser-only prototype stored in localStorage, not real authentication.
+
 (() => {
+	// Elements are optional because not every page renders a toast, mobile menu, or back-to-top button.
 	const menuToggle = document.getElementById("menu-toggle");
 	const navList = document.getElementById("nav-list");
 	const backToTop = document.getElementById("back-to-top");
@@ -8,6 +13,8 @@
 	let toastTimer;
 	let toastOnDone;
 
+	// Session state: CSS uses body.is-logged-in to swap guest/auth navigation and home views.
+	// Parsing is guarded because localStorage can contain corrupted JSON or be disabled.
 	let currentUser = null;
 	try {
 		currentUser = JSON.parse(localStorage.getItem("currentUser"));
@@ -16,6 +23,8 @@
 	}
 	document.body.classList.toggle("is-logged-in", Boolean(currentUser));
 
+	// Hide the toast, cancel its auto-dismiss timer, and then run any deferred navigation callback.
+	// Disabling the close button while hidden prevents keyboard focus from landing on an invisible control.
 	const hideToast = () => {
 		clearTimeout(toastTimer);
 		if (toast) {
@@ -32,6 +41,9 @@
 		}
 	};
 
+	// Toast API used by login, signup, dashboard, and home scripts.
+	// type="error" adds role="alert" and the red border so validation failures are announced and distinct.
+	// onDone lets a success toast finish its message before redirecting or reloading the page.
 	if (toast && toastMessage) {
 		window.showToast = (message, onDone = null, duration = 2500, type = "success") => {
 			const isError = type === "error";
@@ -52,10 +64,13 @@
 		};
 	}
 
+	// Manual dismissal uses the same path as auto-dismiss, so any onDone callback still runs.
 	if (toastClose) {
 		toastClose.addEventListener("click", hideToast);
 	}
 
+	// Mobile navigation: keep ARIA state, CSS .is-open, and the open/close SVG icon in sync.
+	// The menu closes on link click, Escape (which returns focus), outside click, or leaving mobile width.
 	if (menuToggle && navList) {
 		const setMenuOpen = isOpen => {
 			menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -103,6 +118,7 @@
 			}
 		});
 
+		// matchMedia mirrors the 58rem breakpoint in css/global.css.
 		window.matchMedia("(max-width: 58rem)").addEventListener("change", event => {
 			if (!event.matches) {
 				setMenuOpen(false);
@@ -112,6 +128,7 @@
 		setMenuOpen(false);
 	}
 
+	// Back-to-top: smooth scroll for sighted users, plus moving focus to h1 for keyboard/screen-reader users.
 	if (backToTop) {
 		backToTop.addEventListener("click", () => {
 			window.scrollTo({ top: 0, behavior: "smooth" });

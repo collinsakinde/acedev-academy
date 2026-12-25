@@ -1,4 +1,5 @@
-/*HEADER*/
+/*HEADER
+  Applies to both the guest heading and the logged-in greeting on the home page. */
 
 header {
 	display: flex;
@@ -16,8 +17,8 @@ main {
 	padding: 0;
 }
 
-/*Shared Layout Container*/
-
+/*Shared Layout Container
+  Full width plus vertical padding gives each home section consistent spacing. */
 .container {
 	display: flex;
 	flex-direction: column;
@@ -27,8 +28,8 @@ main {
 	padding: var(--gap) var(--spacing);
 }
 
-/*FEATURES SECTION - .features / .feature*/
-
+/*FEATURES SECTION - .features / .feature
+  auto-fit + minmax builds a responsive card grid without fixed breakpoints. */
 .features,
 .learning-process {
 	display: grid;
@@ -36,6 +37,7 @@ main {
 	gap: var(--gap);
 }
 
+/* CSS counters number the three learning steps automatically, avoiding hard-coded numbers in HTML. */
 .learning-process {
 	list-style: none;
 	margin: 0;
@@ -75,8 +77,8 @@ main {
 		box-shadow 0.35s ease;
 }
 
-/*HOVER STATES*/
-
+/*HOVER STATES
+  Lift effect is limited to devices that support hover. */
 @media (hover: hover) {
 	.feature:hover {
 		transform: translateY(-5px) scale(1.02);

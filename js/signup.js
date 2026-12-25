@@ -1,9 +1,14 @@
+// Sign-up flow: flat validated form, independent password toggles, and localStorage-backed prototype registration.
+// All validation and duplicate errors appear in #toast; success sets currentUser and redirects to the dashboard.
+// Credentials are plaintext in localStorage; this is a UI prototype, not secure account creation.
+
 (() => {
 	const form = document.querySelector("form");
 	const toggleButtons = document.querySelectorAll(".toggle-password");
 	const toast = document.getElementById("toast");
 	const toastMessage = toast && toast.querySelector("span");
 
+	// Mirrors showLoginError in login.js so both auth pages present errors the same way.
 	const showSignupError = message => {
 		if (window.showToast) {
 			window.showToast(message, null, 3000, "error");
@@ -14,6 +19,7 @@
 		}
 	};
 
+	// Bind each eye button to the input inside its own .password-wrapper so show/hide states stay independent.
 	toggleButtons.forEach(button => {
 		const wrapper = button.closest(".password-wrapper");
 		const input = wrapper && wrapper.querySelector("input");
@@ -42,6 +48,7 @@
 	if (!form) return;
 
 	form.addEventListener("submit", e => {
+		// The form uses novalidate so custom messages can be routed through the toast consistently.
 		e.preventDefault();
 
 		const passwordInput = document.getElementById("password");
@@ -49,6 +56,7 @@
 		let firstInvalid = null;
 		let firstMessage = "";
 
+		// Stop at the first problem so one clear toast message is shown and focus lands on that field.
 		fields.forEach(field => {
 			if (firstInvalid) return;
 
@@ -72,6 +80,7 @@
 			return;
 		}
 
+		// Guard against missing, non-array, or corrupted user data in localStorage.
 		let users = [];
 		try {
 			users = JSON.parse(localStorage.getItem("users")) || [];
@@ -85,6 +94,7 @@
 		const username = document.getElementById("username").value.trim();
 		const email = document.getElementById("email").value.trim().toLowerCase();
 
+		// Case-insensitive duplicate checks with null/type guards for stored records.
 		const usernameExists = users.some(
 			user =>
 				user &&
@@ -111,6 +121,7 @@
 			return;
 		}
 
+		// Store the user list and immediately establish currentUser so signup goes straight to the dashboard.
 		const user = {
 			name: document.getElementById("name").value.trim(),
 			username,
@@ -124,6 +135,7 @@
 
 		form.reset();
 
+		// form.reset() does not restore input types or toggle ARIA/icon state, so reset both eye buttons manually.
 		toggleButtons.forEach(button => {
 			const wrapper = button.closest(".password-wrapper");
 			const input = wrapper && wrapper.querySelector("input");
@@ -139,6 +151,7 @@
 			button.setAttribute("aria-pressed", "false");
 		});
 
+		// Let the success toast display before redirecting to the dashboard.
 		if (window.showToast) {
 			window.showToast("Account created successfully!", () => {
 				window.location.href = "./dashboard.html";
