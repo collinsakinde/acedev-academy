@@ -378,46 +378,99 @@ nav ul .btn-primary {
 	height: 1.5rem;
 }
 
-/*FOOTER*/
-
+/*FOOTER
+   Three-zone grid separates brand/colophon, resource links, and the back-to-top control so
+   wrapping stays predictable; the gradient hairline and generous inline padding anchor the
+   page without competing with cards. Footer type is capped below the desktop body scale
+   so the colophon stays quiet after the fluid typography upgrade. */
 footer {
+	position: relative;
 	width: 100%;
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	align-items: center;
-	justify-content: center;
 	gap: var(--space-4);
-	padding: var(--space-3) var(--space-4);
+	padding: var(--space-4)
+		max(var(--space-4), calc((100vw - var(--container-max)) / 2));
 	border-top: var(--border-width) solid var(--border-subtle);
 	box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
 	background: var(--surface-glass);
 	backdrop-filter: blur(var(--space-2));
 	-webkit-backdrop-filter: blur(var(--space-2));
-	font-size: var(--text-sm);
+	font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
 }
 
-footer p {
-	font-size: var(--text-sm);
+/* Accent hairline rides the top edge without a wrapper element or pointer interception. */
+footer::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: var(--focus-width);
+	pointer-events: none;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		var(--accent),
+		var(--accent-2),
+		transparent
+	);
+}
+
+/* Override global p/small alignment and max-width so the colophon sits left in its zone. */
+footer p,
+footer small {
+	max-width: none;
+	font-size: inherit;
+	text-align: inherit;
+}
+
+.footer-brand {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	text-align: left;
+}
+
+.footer-links ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.footer-utility {
+	display: flex;
+	justify-content: flex-end;
 }
 
 /* A real button (not an "#" link) lets js/global.js scroll to top and move focus to the h1.
-   The primary lavender accent ties this footer control to the rest of the palette. */
+   The lavender pill gives the control an affordance beyond a text underline. */
 #back-to-top {
 	width: auto;
 	height: auto;
 	min-height: 2.75rem;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
 	background: none;
-	border: none;
+	border: var(--border-width) solid var(--border-subtle);
+	border-radius: var(--radius-pill);
 	color: var(--accent);
-	padding: var(--space-1) var(--space-2);
+	padding: var(--space-1) var(--space-3);
 	font-size: inherit;
-	font-weight: inherit;
+	font-weight: 600;
 	cursor: pointer;
+	transition:
+		background-color var(--motion-base),
+		color var(--motion-base);
 }
 
-#back-to-top:hover {
-	color: var(--text-primary);
-	text-decoration: underline;
+.back-to-top-arrow {
+	font-size: 1.1em;
+	line-height: 1;
 }
 
 /* Fixed top-center notification: the top clamp clears the sticky nav at all viewport sizes.
@@ -503,6 +556,11 @@ footer p {
 		background-color: var(--border-subtle);
 		border-color: var(--border-strong);
 	}
+
+	#back-to-top:hover {
+		background-color: var(--border-subtle);
+		color: var(--text-primary);
+	}
 }
 
 /*RESPONSIVE - Mobile Nav
@@ -551,8 +609,18 @@ footer p {
 		margin-right: auto;
 	}
 
+	/* Stack the three zones and center them once the mobile nav takes over. */
 	footer {
-		gap: var(--space-2);
+		grid-template-columns: 1fr;
+		justify-items: center;
+		gap: var(--space-3);
+	}
+
+	.footer-brand,
+	.footer-utility {
+		align-items: center;
+		justify-content: center;
+		text-align: center;
 	}
 }
 
@@ -576,8 +644,12 @@ footer p {
 	}
 
 	footer {
-		gap: var(--space-1);
+		gap: var(--space-2);
 		padding: var(--space-3) var(--space-2);
+	}
+
+	.footer-links ul {
+		gap: var(--space-2);
 	}
 }
 

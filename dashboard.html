@@ -130,28 +130,56 @@
 				</main>
 			</div>
 
+			<!-- Three-zone footer: brand/colophon, learning resources, and back-to-top utility.
+			     Repeated verbatim on all pages because Stage 1 has no templating; the resource nav
+			     carries a new-tab cue in its accessible name and the prototype note matches README. -->
 			<footer>
-				<p>© 2026 AceDev Academy</p>
+				<div class="footer-brand">
+					<p>© 2026 AceDev Academy</p>
+					<small>Stage 1 prototype — accounts stay in this browser.</small>
+				</div>
 
-				<small> Built for future developers </small>
+				<nav
+					class="footer-links"
+					aria-label="Learning resources (opens in new tabs)">
+					<ul role="list">
+						<li>
+							<a
+								href="https://www.theodinproject.com/"
+								target="_blank"
+								rel="noopener noreferrer">
+								The Odin Project
+							</a>
+						</li>
+						<li>
+							<a
+								href="https://www.freecodecamp.org/"
+								target="_blank"
+								rel="noopener noreferrer">
+								freeCodeCamp
+							</a>
+						</li>
+						<li>
+							<a
+								href="https://developer.mozilla.org/"
+								target="_blank"
+								rel="noopener noreferrer">
+								MDN Web Docs
+							</a>
+						</li>
+					</ul>
+				</nav>
 
-				<p>
-					Explore additional learning resources at
-					<a
-						href="https://www.freecodecamp.org/"
-						target="_blank"
-						rel="noopener noreferrer">
-						freeCodeCamp</a
-					>.
-				</p>
-
-				<p>
+				<div class="footer-utility">
 					<button
 						type="button"
 						id="back-to-top">
+						<span
+							class="back-to-top-arrow"
+							aria-hidden="true">↑</span>
 						Go to top
 					</button>
-				</p>
+				</div>
 			</footer>
 		</div>
 
