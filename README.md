@@ -2,19 +2,20 @@
 
 Learn. Build. Demonstrate. Progress.
 
-AceDev Academy is a free technology education platform intended to grow into a comprehensive educational ecosystem. The long-term strategic reference is [PROJECT_VISION.md](./PROJECT_VISION.md); this README describes the **current frontend prototype** only.
+AceDev Academy is a free technology education platform intended to grow into a comprehensive educational ecosystem. The long-term educational direction lives in [PROJECT_VISION.md](./PROJECT_VISION.md); this README describes the **current frontend prototype** only.
 
 ## Current Status
 
-The repository is at Stage 1 of the development direction in `PROJECT_VISION.md`: a static, dependency-free frontend foundation with core pages and a browser-only session prototype. It is not yet a backend-backed learning platform, and future curriculum, assessments, certificates, roles, and portals are not implemented.
+The repository is at Stage 1 of the direction in `PROJECT_VISION.md`: a static, dependency-free frontend foundation with core pages and a browser-only session prototype. There is no backend yet, and curriculum, assessments, certificates, roles, and portals are not implemented.
 
 ### What works now
 
-- **Home (`index.html`)** — guest marketing content (hero, features, how learning works, CTA) and a personalized dashboard card with greeting, Dashboard link, and logout for logged-in users.
-- **Sign up (`signup.html`)** — flat validated form with independent password visibility toggles, duplicate username/email checks, `currentUser` session creation, and toast feedback before redirecting to the dashboard.
+- **Home (`index.html`)** — guest marketing content (hero, features, how learning works, call to action) and a personalized dashboard card with greeting, Dashboard link, and logout for signed-in visitors.
+- **Sign up (`signup.html`)** — validated form with independent password visibility toggles, duplicate username/email checks, `currentUser` session creation, and toast feedback before redirecting to the dashboard.
 - **Sign in (`login.html`)** — validated login by username or email, password visibility toggle, stale-session cleanup on failed credentials, and toast feedback before redirecting to the dashboard.
-- **Dashboard (`dashboard.html`)** — personalized greeting from the local session and logout with toast feedback.
-- **Shared foundation** — `css/global.css` tokens/layout, sticky responsive nav with session-aware links, skip links, `#toast` notifications (success and error styles), mobile menu, back-to-top, and shared SVG assets.
+- **Dashboard (`dashboard.html`)** — personalized greeting from the local session, logout with toast feedback, and an early guest redirect before the page paints.
+- **Shared foundation** — Obsidian + Violet/Cyan dark theme with semantic design tokens, a masked blueprint grid and layered ambient glow, glass surfaces for nav/cards/footer, fluid typography and spacing, sticky responsive nav with session-aware links, skip link, `#toast` notifications (success and error), mobile menu, lavender pill back-to-top button, and shared SVG icons.
+- **Footer** — three zones: brand and an honest Stage 1 prototype note, links to [The Odin Project](https://www.theodinproject.com/), [freeCodeCamp](https://www.freecodecamp.org/), and [MDN Web Docs](https://developer.mozilla.org/) (opening in new tabs), and the back-to-top control; arranged in columns on wide screens and stacked centrally on mobile.
 
 ### Prototype authentication note
 
@@ -24,15 +25,15 @@ Authentication is simulated entirely in the browser with `localStorage` (`users`
 
 ```text
 .
-├── PROJECT_VISION.md      # Long-term strategic reference
+├── PROJECT_VISION.md      # Long-term educational vision
 ├── README.md              # Current prototype overview
 ├── index.html             # Home (guest + logged-in views)
 ├── login.html             # Sign in
 ├── signup.html            # Sign up
 ├── dashboard.html         # Basic learner dashboard
-├── assets/                # Shared SVG icons and logo
+├── assets/                # Shared SVG logo, menu, and password-toggle icons
 ├── css/
-│   ├── global.css         # Tokens, layout, nav, toast, buttons
+│   ├── global.css         # Tokens, blueprint grid, layout, nav, footer, toast, buttons
 │   ├── index.css          # Home sections
 │   └── forms.css          # Shared sign-in/sign-up form
 └── js/
@@ -53,10 +54,16 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`. Create an account on `signup.html` to populate the local session and see the logged-in home and dashboard views. Clear site `localStorage` to return to the guest state.
 
-## Verification
+## Checking Locally
 
-Static checks used so far: `node --check` on all `js/*.js`, HTML nesting/duplicate ID/local reference checks, JS ID cross-checks, and CSS brace balance. No automated test suite or browser smoke test is configured yet.
+There are no dependencies or automated test packages. To check the JavaScript syntax:
+
+```sh
+for f in js/*.js; do node --check "$f"; done
+```
+
+Pages are also checked in a browser for layout, navigation, and session behavior.
 
 ## Direction
 
-`PROJECT_VISION.md` defines the long-term educational philosophy, curriculum areas, four planned portals, product principles, and incremental development stages. Treat it as strategic context rather than a checklist for immediate implementation; the current codebase remains a small, understandable frontend foundation.
+For the long-term educational philosophy, curriculum areas, planned portals, and product principles, see [PROJECT_VISION.md](./PROJECT_VISION.md). The current repository is a small, understandable frontend foundation.
