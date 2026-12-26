@@ -1,49 +1,119 @@
-/*RESET & VARIABLES
-  Shared tokens centralize colors, spacing, and borders across all pages so the site stays consistent.
-  Global box-sizing: border-box makes widths include padding and borders, avoiding overflow. */
+/*TOKENS & RESET
+   Semantic custom properties centralize the obsidian, violet, and cyan palette, fluid spacing,
+   type scale, surfaces, and motion so every page can be re-themed from one place.
+   Global box-sizing: border-box keeps padding and borders inside declared widths. */
 
 * {
 	box-sizing: border-box;
 }
 
 :root {
-	--background: linear-gradient(135deg, #0a0a43, #0a524b);
-	--font-color: #fff;
-	--primary-color: #3ccddf;
-	--text-dark: #222;
-	--text-black: #000;
-	--off-white: #aaa;
-	--text-error: #ff4d4f;
-	--spacing: 1rem;
-	--gap-sm: 0.5rem;
-	--gap: 2rem;
-	--border: 1px;
+	--bg-base: #09090f;
+	--bg-elevated: #11111b;
+	--glow-violet: #3b1d7a;
+	--glow-cyan: #0e4f6b;
+	--accent: #a78bfa;
+	--accent-2: #22d3ee;
+	--accent-contrast: #09090f;
+	--text-primary: #fafafa;
+	--text-muted: #a1a1aa;
+	--visited: #c4b5fd;
+	--error: #fb7185;
+	--grid-minor: rgba(167, 139, 250, 0.09);
+	--grid-major: rgba(34, 211, 238, 0.12);
+	--surface-glass: rgba(17, 17, 27, 0.62);
+	--surface-input: #14141f;
+	--nav-glass: rgba(9, 9, 15, 0.72);
+	--border-subtle: rgba(167, 139, 250, 0.2);
+	--border-strong: rgba(250, 250, 250, 0.28);
+	--shadow-card: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+	--focus-ring: #22d3ee;
+	--accent-glow: rgba(34, 211, 238, 0.35);
+	--error-glow: rgba(251, 113, 133, 0.35);
+
+	--space-1: clamp(0.375rem, 0.3rem + 0.35vw, 0.5rem);
+	--space-2: clamp(0.75rem, 0.6rem + 0.6vw, 1rem);
+	--space-3: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+	--space-4: clamp(1.5rem, 1.1rem + 1.75vw, 2.5rem);
+	--space-5: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+
+	--text-sm: clamp(0.875rem, 0.75rem + 0.6vw, 1.25rem);
+	--text-base: clamp(1rem, 0.85rem + 0.75vw, 1.5rem);
+	--text-md: clamp(1.125rem, 0.9rem + 1vw, 1.625rem);
+	--text-lg: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+	--text-xl: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+	--text-2xl: clamp(2.25rem, 1.5rem + 3.5vw, 4.25rem);
+	--text-display: clamp(2.5rem, 1.75rem + 4vw, 5rem);
+
+	--font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--radius-sm: 0.5rem;
+	--radius-md: 0.875rem;
+	--radius-lg: 1.25rem;
+	--radius-pill: 999px;
+	--border-width: 1px;
+	--focus-width: 2px;
+	--motion-fast: 0.2s ease;
+	--motion-base: 0.3s ease;
+	--container-max: 72rem;
+	--card-max: 31.25rem;
+	--grid-size: 2rem;
 }
 
 /*BASE - html / body
-  The default body flex layout suits the scrolling home page; centered-page switches to a full-height
-  wrapper layout shared by login, signup, and dashboard so their content centers above the footer. */
+   Fixed ambient radial glows sit on the body; the blueprint grid lives on a fixed ::before layer
+   so it stays anchored while scrolling without intercepting clicks or affecting flex flow.
+   .page-wrapper is raised above the grid; centered-page switches to a full-height wrapper shared
+   by login, signup, and dashboard so their content centers above the footer.
+   100svh prevents mobile browser chrome from cutting off the footer on first paint. */
 
-/* scroll-padding-top keeps anchor targets (like #main-content) below the sticky nav. */
 html {
 	scroll-behavior: smooth;
 	scroll-padding-top: clamp(3.5rem, 4vw, 4.5rem);
 }
 
 body {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	gap: var(--gap);
-	background: var(--background);
-	color: var(--font-color);
-	font-family: Arial, Helvetica, sans-serif;
+	gap: var(--space-4);
+	background-color: var(--bg-base);
+	background-image:
+		radial-gradient(ellipse 70% 60% at 15% 10%, rgba(59, 29, 122, 0.55), transparent 70%),
+		radial-gradient(ellipse 65% 55% at 85% 85%, rgba(14, 79, 107, 0.5), transparent 70%);
+	background-attachment: fixed;
+	color: var(--text-primary);
+	font-family: var(--font-sans);
 	min-height: 100vh;
+	min-height: 100svh;
 	text-align: center;
 	padding: 0;
 	margin: 0;
 	width: 100%;
 	line-height: 1.6;
+	overflow-x: clip;
+}
+
+/* Blueprint grid: minor lines every --grid-size, major lines every four cells, radially masked
+   so the pattern fades near the edges and never competes with headings or form labels. */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image:
+		linear-gradient(to right, var(--grid-major) var(--border-width), transparent var(--border-width)),
+		linear-gradient(to bottom, var(--grid-major) var(--border-width), transparent var(--border-width)),
+		linear-gradient(to right, var(--grid-minor) var(--border-width), transparent var(--border-width)),
+		linear-gradient(to bottom, var(--grid-minor) var(--border-width), transparent var(--border-width));
+	background-size:
+		calc(var(--grid-size) * 4) calc(var(--grid-size) * 4),
+		calc(var(--grid-size) * 4) calc(var(--grid-size) * 4),
+		var(--grid-size) var(--grid-size),
+		var(--grid-size) var(--grid-size);
+	mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 85%);
+	-webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 85%);
 }
 
 body.centered-page {
@@ -52,9 +122,12 @@ body.centered-page {
 }
 
 .page-wrapper {
+	position: relative;
+	z-index: 1;
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
+	min-height: 100svh;
 }
 
 .page-wrapper > nav {
@@ -62,15 +135,15 @@ body.centered-page {
 }
 
 /* .page-wrapper fills at least one viewport; .page-center grows to push the footer to the bottom.
-   Vertical padding gives the centered form breathing room above the footer without offsetting the sticky nav. */
+   Fluid padding gives the centered form breathing room above the footer without offsetting the sticky nav. */
 .page-center {
 	flex: 1;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: var(--gap);
-	padding: var(--gap) var(--spacing);
+	gap: var(--space-4);
+	padding: var(--space-4) var(--space-3);
 }
 
 /* Flex centering shrinks children to fit-content; forcing full width prevents the home page's
@@ -95,62 +168,77 @@ body.centered-page {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: var(--gap);
-	width: min(90vw, 500px);
-	padding: var(--gap);
-	border: var(--border) solid var(--off-white);
-	border-radius: var(--spacing);
+	gap: var(--space-3);
+	width: min(90vw, var(--card-max));
+	padding: var(--space-4);
+	border: var(--border-width) solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	background: var(--surface-glass);
+	backdrop-filter: blur(var(--space-2));
+	-webkit-backdrop-filter: blur(var(--space-2));
+	box-shadow: var(--shadow-card);
 }
 
 /*GLOBAL TYPOGRAPHY & LINKS
-  clamp() sizes scale fluidly between mobile and desktop; max-width: 60ch keeps paragraphs readable. */
+   Fluid --text-* tokens scale across viewports with a 1rem minimum for readable body copy and inputs;
+   max-width: 60ch keeps paragraphs comfortable and text-wrap: balance avoids ragged headings. */
 
 h1 {
-	font-size: clamp(2.5rem, 8vw, 5.5rem);
+	font-size: var(--text-display);
 }
 
 h2 {
-	font-size: clamp(2rem, 5vw, 4.5rem);
+	font-size: var(--text-2xl);
 }
 
 h3 {
-	font-size: clamp(1.25rem, 4vw, 3rem);
+	font-size: var(--text-xl);
 }
 
 h1,
 h2,
 h3 {
 	line-height: 1.1;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
 	margin: 0;
 }
 
 p,
 small {
-	font-size: clamp(1rem, 2vw, 1.5rem);
 	max-width: 60ch;
 	margin: 0;
 	text-align: center;
 }
 
+p {
+	font-size: var(--text-base);
+}
+
+small {
+	font-size: var(--text-sm);
+	color: var(--text-muted);
+}
+
 a {
-	font-size: clamp(1rem, 2vw, 2rem);
+	font-size: inherit;
 	text-decoration: none;
-	color: var(--primary-color);
-	transition: color 0.3s ease;
+	color: var(--accent);
+	transition: color var(--motion-base);
 }
 
 a:visited:not(.btn-primary) {
-	color: #75a3a9;
+	color: var(--visited);
 }
 
 a:active:not(.btn-primary) {
-	color: var(--primary-color);
+	color: var(--accent-2);
 }
 
 nav a[aria-current="page"]:not(.btn-primary) {
-	color: var(--font-color);
+	color: var(--text-primary);
 	text-decoration: underline;
-	text-underline-offset: var(--gap-sm);
+	text-underline-offset: var(--space-1);
 }
 
 /* Session-aware UI visibility driven by body.is-logged-in from js/global.js.
@@ -166,39 +254,47 @@ body.is-logged-in .guest-only {
 /* Off-screen until focused so keyboard users can jump straight to #main-content. */
 .skip-link {
 	position: absolute;
-	left: var(--spacing);
+	left: var(--space-2);
 	top: -10rem;
 	z-index: 1000;
-	background: #0a0a43;
-	color: var(--font-color);
-	padding: var(--gap-sm) var(--spacing);
-	border-radius: var(--gap-sm);
+	background: var(--bg-elevated);
+	color: var(--text-primary);
+	border: var(--border-width) solid var(--border-subtle);
+	padding: var(--space-1) var(--space-2);
+	border-radius: var(--radius-sm);
 }
 
 .skip-link:focus-visible {
-	top: var(--gap-sm);
+	top: var(--space-1);
 }
 
 /*GLOBAL COMPONENTS - Buttons
-  width/height: auto keep utility buttons (#menu-toggle, #back-to-top, #toast-close) from inheriting
-  the full-width 55px form input sizing defined in the login/signup stylesheets. */
+   Shared sizing tokens keep primary CTAs fluid; utility buttons (#menu-toggle, #back-to-top,
+   #toast-close) explicitly reset to transparent with a 2.75rem minimum tap target so they inherit
+   neither the CTA fill nor the full-width form input sizing from forms.css. */
 .btn-primary,
 button {
 	display: inline-block;
 	width: auto;
 	height: auto;
-	background-color: var(--primary-color);
-	color: var(--text-dark);
-	border: var(--border) solid var(--text-dark);
-	border-radius: var(--spacing);
-	padding: var(--spacing) 4rem;
+	min-height: 2.75rem;
+	background-color: var(--accent);
+	color: var(--accent-contrast);
+	border: var(--border-width) solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	font-family: inherit;
+	font-size: var(--text-md);
+	font-weight: 600;
+	padding: var(--space-2) var(--space-4);
+	cursor: pointer;
 	transition:
-		background-color 0.3s ease,
-		transform 0.3s ease;
+		background-color var(--motion-base),
+		transform var(--motion-base);
 }
 
 /*NAV
-  Sticky translucent bar stays visible while scrolling; below 58rem it switches to a JS-driven menu. */
+   Sticky translucent bar stays visible while scrolling; below 58rem it switches to a JS-driven menu.
+   The 58rem threshold is mirrored by window.matchMedia in js/global.js to reset open menu state. */
 nav {
 	display: flex;
 	align-items: center;
@@ -206,11 +302,11 @@ nav {
 	position: sticky;
 	top: 0;
 	z-index: 999;
-	background: rgba(10, 10, 67, 0.6);
-	backdrop-filter: blur(var(--gap-sm));
-	-webkit-backdrop-filter: blur(var(--gap-sm));
-	border-bottom: var(--border) solid rgba(255, 255, 255, 0.3);
-	padding: var(--gap-sm) 0;
+	background: var(--nav-glass);
+	backdrop-filter: blur(var(--space-2));
+	-webkit-backdrop-filter: blur(var(--space-2));
+	border-bottom: var(--border-width) solid var(--border-subtle);
+	padding: var(--space-1) 0;
 }
 
 nav ul {
@@ -219,8 +315,8 @@ nav ul {
 	display: flex;
 	flex-direction: row;
 	flex-wrap: nowrap;
-	padding: 0 var(--spacing);
-	gap: 4rem;
+	padding: 0 var(--space-3);
+	gap: var(--space-4);
 	list-style: none;
 	align-items: center;
 	margin-left: auto;
@@ -234,41 +330,42 @@ nav li {
 nav a {
 	display: inline-block;
 	white-space: nowrap;
-	padding: var(--gap-sm) var(--spacing);
-	border-radius: var(--spacing);
+	padding: var(--space-1) var(--space-2);
+	border-radius: var(--radius-pill);
+	font-size: var(--text-base);
 }
 
-/* Override generic nav a padding and global button width so the Sign up pill fits the nav bar. */
-nav .btn-primary {
-	display: inline-block;
-	width: auto !important;
-	text-align: center !important;
+/* Higher-specificity override adjusts the Sign up pill without !important. */
+nav ul .btn-primary {
+	text-align: center;
 	height: auto;
-	padding: var(--gap-sm) var(--spacing) !important;
+	padding: var(--space-1) var(--space-3);
 }
 
 /*Nav Logo*/
 
 .logo {
-	padding-left: var(--gap);
+	padding-left: var(--space-4);
 }
 
 .logo .svg {
-	width: clamp(1rem, 12vw, 3.5rem);
-	height: clamp(1rem, 12vw, 3.5rem);
+	width: clamp(1.75rem, 2.5vw, 3rem);
+	height: clamp(1.75rem, 2.5vw, 3rem);
 }
 
 /*Nav Menu Toggle
-  Hidden on desktop and revealed at the mobile breakpoint; auto sizing protects the white menu SVG. */
+   Hidden on desktop and revealed at the mobile breakpoint; transparent reset protects the white menu SVG. */
 #menu-toggle {
 	display: none;
 	width: auto;
 	height: auto;
+	min-height: 2.75rem;
+	min-width: 2.75rem;
 	flex: 0 0 auto;
-	padding: var(--gap-sm);
-	border: var(--border) solid rgba(255, 255, 255, 0.2);
-	border-radius: var(--gap-sm);
-	background: transparent;
+	padding: var(--space-1);
+	border: var(--border-width) solid var(--border-subtle);
+	border-radius: var(--radius-sm);
+	background: none;
 	color: inherit;
 	font-size: 1.5rem;
 	line-height: 1;
@@ -289,27 +386,37 @@ footer {
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: center;
-	gap: 4rem;
-	padding: var(--spacing) var(--gap);
-	border-top: 1px solid rgba(255, 255, 255, 0.1);
-	box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
-	background-color: #0a0a4322;
+	gap: var(--space-4);
+	padding: var(--space-3) var(--space-4);
+	border-top: var(--border-width) solid var(--border-subtle);
+	box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+	background: var(--surface-glass);
+	backdrop-filter: blur(var(--space-2));
+	-webkit-backdrop-filter: blur(var(--space-2));
+	font-size: var(--text-sm);
 }
 
-/* A real button (not an "#" link) lets js/global.js scroll to top and move focus to the h1. */
+footer p {
+	font-size: var(--text-sm);
+}
+
+/* A real button (not an "#" link) lets js/global.js scroll to top and move focus to the h1.
+   The primary lavender accent ties this footer control to the rest of the palette. */
 #back-to-top {
 	width: auto;
 	height: auto;
+	min-height: 2.75rem;
 	background: none;
 	border: none;
-	color: var(--primary-color);
-	padding: 0;
+	color: var(--accent);
+	padding: var(--space-1) var(--space-2);
 	font-size: inherit;
+	font-weight: inherit;
 	cursor: pointer;
 }
 
 #back-to-top:hover {
-	color: var(--font-color);
+	color: var(--text-primary);
 	text-decoration: underline;
 }
 
@@ -317,26 +424,29 @@ footer {
    Hidden state uses opacity: 0 and pointer-events: none so it is invisible and non-interactive until .show. */
 #toast {
 	position: fixed;
-	top: clamp(5.5rem, 8vh, 6.5rem);
+	top: clamp(5rem, 8vh, 6.5rem);
 	left: 50%;
 	z-index: 1000;
 	display: flex;
 	align-items: center;
-	gap: var(--gap-sm);
+	gap: var(--space-1);
 	width: max-content;
 	max-width: min(90vw, 30rem);
-	background: #0a0a43;
-	color: var(--font-color);
-	border: var(--border) solid var(--primary-color);
-	border-radius: var(--gap-sm);
-	padding: var(--gap-sm) var(--spacing);
-	box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
+	background: var(--surface-glass);
+	color: var(--text-primary);
+	border: var(--border-width) solid var(--accent);
+	border-radius: var(--radius-md);
+	padding: var(--space-1) var(--space-2);
+	box-shadow: var(--shadow-card);
+	backdrop-filter: blur(var(--space-2));
+	-webkit-backdrop-filter: blur(var(--space-2));
 	opacity: 0;
 	pointer-events: none;
+	overflow-wrap: anywhere;
 	transform: translateX(-50%) translateY(-0.5rem);
 	transition:
-		opacity 0.25s ease,
-		transform 0.25s ease;
+		opacity var(--motion-fast),
+		transform var(--motion-fast);
 }
 
 #toast.show {
@@ -347,11 +457,11 @@ footer {
 
 /* Error toasts get a red border to distinguish them from success messages. */
 #toast.error {
-	border-color: var(--text-error);
+	border-color: var(--error);
 }
 
 #toast span {
-	font-size: clamp(0.9rem, 2vw, 1.25rem);
+	font-size: var(--text-sm);
 	text-align: left;
 }
 
@@ -359,28 +469,30 @@ footer {
 	flex: 0 0 auto;
 	width: auto;
 	height: auto;
+	min-height: 2.75rem;
+	min-width: 2.75rem;
 	background: none;
 	border: none;
-	color: var(--font-color);
+	color: var(--text-primary);
 	font-size: 1.5rem;
 	line-height: 1;
-	padding: var(--gap-sm);
+	padding: var(--space-1);
 	cursor: pointer;
 }
 
 /*STATES & ACCESSIBILITY
-  Visible focus rings appear only for keyboard navigation, preserving pointer-based aesthetics. */
+   A 2px cyan focus ring with offset stays visible against both dark canvas and glass surfaces. */
 
 :focus-visible {
-	outline: var(--border) solid var(--primary-color);
-	outline-offset: var(--border);
+	outline: var(--focus-width) solid var(--focus-ring);
+	outline-offset: 2px;
 }
 
 /*HOVER STATES
-  Gated on hover capability so touch devices do not keep sticky hover effects after tapping. */
+   Gated on hover capability so touch devices do not keep sticky hover effects after tapping. */
 @media (hover: hover) {
 	a:hover:not(.btn-primary) {
-		color: var(--font-color);
+		color: var(--text-primary);
 	}
 
 	.btn-primary:hover {
@@ -388,17 +500,19 @@ footer {
 	}
 
 	#menu-toggle:hover {
-		background-color: rgba(255, 255, 255, 0.2);
-		border-color: rgba(255, 255, 255, 0.3);
+		background-color: var(--border-subtle);
+		border-color: var(--border-strong);
 	}
 }
 
 /*RESPONSIVE - Mobile Nav
-  The 58rem threshold is mirrored by window.matchMedia in js/global.js to reset open menu state. */
+   The 58rem threshold is mirrored by window.matchMedia in js/global.js to reset open menu state. */
 @media (max-width: 58rem) {
+	/* Grid centering keeps the hamburger SVG centered inside the 2.75rem tap target. */
 	#menu-toggle {
-		display: block;
-		margin-right: var(--gap);
+		display: grid;
+		place-items: center;
+		margin-right: var(--space-3);
 	}
 
 	#nav-list {
@@ -417,7 +531,12 @@ footer {
 		display: block;
 		width: 100%;
 		text-align: left;
-		padding: var(--spacing) var(--gap);
+		padding: var(--space-2) var(--space-4);
+	}
+
+	/* Full-width Sign up row stays a pill but centers its label like the other mobile rows. */
+	#nav-list a.btn-primary {
+		text-align: center;
 	}
 
 	#nav-list li {
@@ -433,6 +552,69 @@ footer {
 	}
 
 	footer {
-		gap: var(--gap-sm);
+		gap: var(--space-2);
+	}
+}
+
+/*RESPONSIVE - Narrow Phones
+   Full-width CTAs and tighter edge padding prevent horizontal overflow on ~320px screens. */
+@media (max-width: 26rem) {
+	.logo {
+		padding-left: var(--space-2);
+	}
+
+	#menu-toggle {
+		margin-right: var(--space-2);
+	}
+
+	#nav-list a {
+		padding: var(--space-2) var(--space-3);
+	}
+
+	.btn-primary {
+		width: 100%;
+	}
+
+	footer {
+		gap: var(--space-1);
+		padding: var(--space-3) var(--space-2);
+	}
+}
+
+/*REDUCED MOTION
+   Honor user preference by disabling smooth scrolling, transitions, and hover lifts. */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+
+	.btn-primary:hover,
+	.feature:hover {
+		transform: none;
+	}
+}
+
+/*RESPONSIVE - Desktop Toast
+   On wide viewports the toast expands into a centered banner with roomier padding and body-sized
+   text, while narrow screens keep the compact max-content sizing from the base rule. */
+@media (min-width: 58rem) {
+	#toast {
+		width: min(80vw, clamp(28rem, 45vw, 44rem));
+		max-width: 80vw;
+		min-height: 3.5rem;
+		padding: var(--space-2) var(--space-3);
+	}
+
+	#toast span {
+		flex: 1;
+		font-size: var(--text-base);
+		text-align: center;
 	}
 }

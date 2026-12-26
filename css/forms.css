@@ -1,69 +1,81 @@
 /* Shared sign-in and sign-up form styling; both pages load this single sheet after global.css
    because their form layout, inputs, validation states, and password toggles are identical.
-   Form selectors are prefixed with "form" to prevent these full-width/55px input rules
+   Form selectors are prefixed with "form" to prevent these full-width input rules
    from leaking onto global utility buttons (#menu-toggle, #back-to-top, #toast-close).
    Shared <main> centering lives in global.css (.page-center > main). */
 form input,
 form button {
 	display: block;
 	width: 100%;
-	font-size: clamp(0.75rem, 2vw, 1.5rem);
-	border: var(--border) solid var(--text-black);
-	border-radius: var(--spacing);
-	height: 55px;
-	color: var(--text-dark);
-	background-color: var(--font-color);
-	padding-left: var(--spacing);
-	padding-right: var(--spacing);
+	min-height: clamp(3rem, 2.75rem + 1vw, 3.5rem);
+	font-size: var(--text-base);
+	border: var(--border-width) solid var(--border-strong);
+	border-radius: var(--radius-md);
+	color: var(--text-primary);
+	background-color: var(--surface-input);
+	padding: 0 var(--space-2);
+	transition:
+		border-color var(--motion-fast),
+		box-shadow var(--motion-fast);
 }
 
 form button {
-	background-color: var(--primary-color);
-	padding: 0;
-	font-size: clamp(1rem, 2vw, 2rem);
+	background-color: var(--accent);
+	color: var(--accent-contrast);
+	border-color: var(--border-subtle);
+	font-size: var(--text-md);
+	font-weight: 600;
+	padding: 0 var(--space-3);
+	cursor: pointer;
 }
 
+/* Glass form container inherits the shared card tokens so auth pages match dashboard cards. */
 form {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	width: min(90vw, 500px);
-	background-color: transparent;
-	padding: var(--spacing);
-	border-radius: var(--spacing);
-	border: var(--border) solid var(--off-white);
-	gap: var(--gap);
+	width: min(90vw, var(--card-max));
+	background-color: var(--surface-glass);
+	padding: var(--space-4);
+	border-radius: var(--radius-lg);
+	border: var(--border-width) solid var(--border-subtle);
+	gap: var(--space-3);
+	backdrop-filter: blur(var(--space-2));
+	-webkit-backdrop-filter: blur(var(--space-2));
+	box-shadow: var(--shadow-card);
 }
 
 form .form-group {
-	width: 90%;
-	max-width: 400px;
-	margin: 0 auto;
+	width: 100%;
+	margin: 0;
 	display: flex;
 	flex-direction: column;
-	gap: 8px;
+	gap: var(--space-1);
 }
 
 form label {
-	font-size: clamp(1rem, 2vw, 2rem);
-	padding-left: var(--spacing);
+	font-size: var(--text-base);
+	font-weight: 600;
+	padding-left: var(--space-1);
 	display: block;
 	text-align: left;
 }
 
 /* Highlight focus and only flag invalid fields the user has already typed into (:placeholder-shown). */
 form input:focus {
-	outline: var(--border) solid var(--primary-color);
-	box-shadow: 0 0 10px rgba(60, 205, 223, 0.5);
+	outline: var(--focus-width) solid var(--accent-2);
+	outline-offset: 1px;
+	border-color: var(--accent-2);
+	box-shadow: 0 0 10px var(--accent-glow);
 }
 
 form input:invalid:not(:placeholder-shown) {
-	border-color: var(--text-error);
-	box-shadow: 0 0 6px rgba(255, 77, 79, 0.4);
-	outline-color: var(--text-error);
+	border-color: var(--error);
+	box-shadow: 0 0 6px var(--error-glow);
+	outline-color: var(--error);
 }
 
-/* The eye button sits inside the input: relative wrapper + absolute toggle + right padding
+/* The eye button sits inside the input: relative wrapper + absolute toggle + fluid right padding
    on the input so typed characters never run underneath the icon. */
 form .password-wrapper {
 	position: relative;
@@ -71,18 +83,22 @@ form .password-wrapper {
 }
 
 form .password-wrapper input {
-	padding-right: 3.5rem;
+	padding-right: clamp(3.25rem, 3rem + 1vw, 3.75rem);
 }
 
 form .toggle-password {
 	position: absolute;
 	top: 50%;
-	right: 0.25rem;
+	right: var(--space-1);
 	transform: translateY(-50%);
 	width: 2.75rem;
 	height: 2.75rem;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
 	border: none;
 	background: none;
+	color: var(--text-muted);
+	border-radius: var(--radius-sm);
 	cursor: pointer;
 	padding: 0;
 }

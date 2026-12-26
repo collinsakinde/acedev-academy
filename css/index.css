@@ -1,33 +1,36 @@
 /*HEADER
-  Applies to both the guest heading and the logged-in greeting on the home page. */
+   Applies to both the guest heading and the logged-in greeting on the home page. */
 
 header {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	padding: var(--spacing);
+	padding: var(--space-2);
 }
 
 /* Shared <main> centering lives in global.css (.page-center > main). */
 
 /*Shared Layout Container
-  Full width plus vertical padding gives each home section consistent spacing. */
+   Full width plus fluid padding gives each home section consistent spacing; on wide screens
+   --container-max keeps reading lines and card grids from stretching across ultrawide displays. */
 .container {
 	display: flex;
 	flex-direction: column;
-	gap: var(--gap-sm);
+	gap: var(--space-2);
 	align-items: center;
 	width: 100%;
-	padding: var(--gap) var(--spacing);
+	padding: var(--space-4) var(--space-3);
 }
 
 /*FEATURES SECTION - .features / .feature
-  auto-fit + minmax builds a responsive card grid without fixed breakpoints. */
+   auto-fit + minmax builds a responsive card grid without fixed breakpoints; explicit width: 100%
+   prevents the centered flex parent from shrinking the grid to intrinsic content width. */
 .features,
 .learning-process {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-	gap: var(--gap);
+	gap: var(--space-4);
+	width: 100%;
 }
 
 /* CSS counters number the three learning steps automatically, avoiding hard-coded numbers in HTML. */
@@ -42,6 +45,7 @@ header {
 	counter-increment: step;
 }
 
+/* Badge uses the primary lavender accent with dark ink for clear contrast on every step. */
 .process::before {
 	content: counter(step);
 	display: grid;
@@ -49,32 +53,46 @@ header {
 	width: 2.5rem;
 	height: 2.5rem;
 	border-radius: 50%;
-	background: var(--primary-color);
-	color: var(--text-dark);
-	font-size: 1.25rem;
-	font-weight: bold;
+	background: var(--accent);
+	color: var(--accent-contrast);
+	font-size: var(--text-md);
+	font-weight: 700;
 }
 
+/* Glass surfaces with a subtle violet border lift cards off the blueprint grid while keeping
+   enough contrast for body copy; padding and gaps scale fluidly via shared spacing tokens. */
 .feature,
 .process {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: var(--spacing);
+	gap: var(--space-3);
 	justify-content: space-around;
-	border: var(--border) solid var(--off-white);
-	border-radius: var(--spacing);
-	padding: var(--gap) var(--spacing);
+	border: var(--border-width) solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	padding: var(--space-4) var(--space-3);
+	background: var(--surface-glass);
+	backdrop-filter: blur(var(--space-2));
+	-webkit-backdrop-filter: blur(var(--space-2));
+	box-shadow: var(--shadow-card);
 	transition:
-		transform 0.35s ease,
-		box-shadow 0.35s ease;
+		transform var(--motion-base),
+		box-shadow var(--motion-base);
 }
 
 /*HOVER STATES
-  Lift effect is limited to devices that support hover. */
+   Lift effect is limited to devices that support hover and disabled under reduced-motion preferences. */
 @media (hover: hover) {
 	.feature:hover {
 		transform: translateY(-5px) scale(1.02);
-		box-shadow: 0 var(--gap-sm) var(--spacing) rgba(0, 0, 0, 0.4);
+		box-shadow: 0 var(--space-2) var(--space-4) rgba(0, 0, 0, 0.5);
+	}
+}
+
+/*RESPONSIVE - Wide Screens
+   Cap section width so three-column cards and learning steps stay balanced on ultrawide monitors. */
+@media (min-width: 75rem) {
+	.container {
+		max-width: var(--container-max);
 	}
 }
