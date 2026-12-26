@@ -19,7 +19,7 @@ These rules apply to every AI agent working in this repository. They supplement 
 
 A proposed commit is only required for plans that produce file changes; informational or conversational plans need none.
 
-Never commit, amend, push, or change git configuration without explicit approval. Push is an explicit request only, not an automatic step. Never discard or overwrite uncommitted user work.
+Never commit, amend, push, or change git configuration without explicit approval. Push is an explicit request only, not an automatic step; Collins has authorized pushing immediately after every approved commit, so commit and `git push origin main` in the same step without batching across builds. Never discard or overwrite uncommitted user work.
 
 ## 3. Mandatory Comment System
 Use **section + decision comments** in every file:
