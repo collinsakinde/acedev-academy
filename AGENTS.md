@@ -1,4 +1,4 @@
-# AGENT.md — Instructions for AI Agents
+# AGENTS.md — Instructions for AI Agents
 
 These rules apply to every AI agent working in this repository. They supplement `PROJECT_VISION.md` (long-term strategic reference) and `README.md` (current prototype overview).
 
@@ -14,6 +14,8 @@ These rules apply to every AI agent working in this repository. They supplement 
 3. Implement the new build following that plan.
 4. Verify with the checks in §4 and accurately report what was and was not verified.
 5. End with the next proposed commit (subject and body) for approval in the following build.
+
+A proposed commit is only required for plans that produce file changes; informational or conversational plans need none.
 
 Never commit, amend, push, or change git configuration without explicit approval. Push is an explicit request only, not an automatic step. Never discard or overwrite uncommitted user work.
 
@@ -35,6 +37,12 @@ Run these checks after every build (headless Chromium is available; jsdom and an
 - Headless browser smoke test: serve the folder with `python3 -m http.server 8000`, then run `/data/data/com.termux/files/usr/bin/chromium-browser` from proot Ubuntu (the chrome binary is mode `0700 root:root`, so outer Termux cannot execute it) with `--headless --no-sandbox --no-zygote --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --user-data-dir=/tmp/acedev-smoke --dump-dom` on each page; confirm the guest dashboard redirects to `login.html` and local assets return 200.
 - Report the diff stat and explicitly state whether browser smoke tests were run and their outcome.
 
+### When to add test tooling
+Do not install test packages while the static checks above and headless `--dump-dom` smoke tests cover the codebase. Flag to the user and propose setup when:
+- **Zero-dependency Node script (`scripts/verify.mjs`, `node --test`)**: manual static checks become repetitive or error-prone (shared CSS/JS refactors, more than ~20 source files, or recurring regressions). Codifies JS syntax, HTML nesting/IDs/refs, CSS/comment balance, JS ID cross-checks, and comment-stripped diffs in one command; no packages.
+- **jsdom (`npm install --save-dev jsdom`)**: repeatable Node-level unit tests are needed for DOM/localStorage logic (corrupted-storage guards, duplicate checks, validation messages, toast fallback) without a browser. Keep `node_modules/` ignored; jsdom cannot verify navigation, layout, or painting, so browser smoke tests still cover those.
+- **playwright-core (in `/tmp` or devDependencies, pointed at `/data/data/com.termux/files/usr/bin/chromium-browser` with `PLAYWRIGHT_BROWSERS_PATH=0`, no browser download)**: interactive flows need automatic verification (signup → login → logout, password toggles, mobile menu, toast timing) or `--dump-dom` checks are no longer enough.
+
 ## 5. Code Conventions
 - Tabs for indentation; no build step or external packages.
 - `js/global.js` loads first with `defer` on every page; page-specific scripts load after it. Exception: `js/dashboard.js` loads blocking in `<head>` so guests redirect before the dashboard markup paints.
@@ -44,3 +52,7 @@ Run these checks after every build (headless Chromium is available; jsdom and an
 - Shared `<main>` centering lives in `.page-center > main` in `css/global.css`; shared `.dashboard-card` lives in `css/global.css`; shared auth form rules live in `css/forms.css`. Do not duplicate shared rules across page-specific files.
 - Defensively parse `localStorage` (`try/catch`, array/type guards) because stored data may be corrupted.
 - Keep commit messages concise in the existing style: short imperative subject plus an explanatory body.
+
+## 6. Communication
+- Address the user as **Collins** in every interaction, including while working on code, plans, and commits.
+- The assistant may go by **Pickle** when it feels natural.
