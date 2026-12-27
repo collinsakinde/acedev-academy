@@ -7,6 +7,9 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1.0" />
 		<meta
+			name="theme-color"
+			content="#09090f" />
+		<meta
 			name="description"
 			content="Create a local account to explore the AceDev Academy prototype." />
 
@@ -109,7 +112,9 @@
 					<h1>Sign up</h1>
 					<p>Create a local account to explore the prototype.</p>
 				</header>
-				<main id="main-content">
+				<main
+					id="main-content"
+					tabindex="-1">
 					<!-- novalidate lets js/signup.js show a single validation message in #toast and focus the field. -->
 					<form novalidate>
 						<div class="form-group">
@@ -213,6 +218,12 @@
 								Sign up
 							</button>
 						</div>
+
+						<!-- Local-only storage note reinforces the README caveat where users create accounts. -->
+						<p class="form-note">
+							Stored only in this browser — no email is sent.
+						</p>
+
 						<div>
 							<p>
 								Already have an account?

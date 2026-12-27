@@ -5,6 +5,9 @@
 		<meta
 			name="viewport"
 			content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="theme-color"
+			content="#09090f" />
 
 		<meta
 			name="description"
@@ -127,7 +130,9 @@
 				</header>
 
 				<!-- One main (and one #main-content skip target) shared by both guest and member views. -->
-				<main id="main-content">
+				<main
+					id="main-content"
+					tabindex="-1">
 					<!-- Guest marketing content. -->
 					<div class="guest-only">
 						<section class="hero container">
@@ -213,27 +218,13 @@
 							</ol>
 						</section>
 
-						<section class="cta container">
-							<h2>Ready to Start Building?</h2>
-
-							<p>
-								Create a local account to explore the prototype and see your
-								personalized space.
-							</p>
-
-							<a
-								href="./signup.html"
-								class="btn-primary">
-								Create Account
-							</a>
-						</section>
 					</div>
 
 					<!-- Personalized dashboard card shown instead of marketing copy to logged-in users. -->
 					<div class="auth-only">
 						<section class="dashboard-card">
 							<h2>Account</h2>
-							<p id="home-dashboard-greeting"></p>
+							<p id="home-dashboard-greeting">Your local session is active.</p>
 
 							<a
 								href="./dashboard.html"
@@ -244,7 +235,7 @@
 							<button
 								type="button"
 								id="home-logout-btn"
-								class="btn-primary">
+								class="btn-secondary">
 								Log out
 							</button>
 						</section>

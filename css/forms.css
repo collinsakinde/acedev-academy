@@ -109,3 +109,12 @@ form .toggle-password .svg {
 	height: 24px;
 	margin: 0 auto;
 }
+
+/* Muted note states the prototype's local-only storage where accounts are created,
+   without introducing a warning box or extra validation UI. */
+form .form-note {
+	margin: 0;
+	color: var(--text-muted);
+	font-size: var(--text-sm);
+	text-align: center;
+}
