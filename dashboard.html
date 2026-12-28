@@ -109,6 +109,14 @@
 			</nav>
 
 			<div class="page-center">
+				<!-- Session state and toast behavior depend on JavaScript; keep the notice visible without it. -->
+				<noscript>
+					<p class="noscript-note">
+						JavaScript is needed for local accounts, sign-in, and notifications.
+						The pages still render without it, but sessions won't work.
+					</p>
+				</noscript>
+
 				<!-- Vertical padding here adds breathing room above the footer without offsetting the sticky nav.
 				     .auth-only hides dashboard content by default until global.js adds body.is-logged-in,
 				     acting as a CSS safety net alongside the blocking guard in <head>. -->

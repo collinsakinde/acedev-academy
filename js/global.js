@@ -139,4 +139,22 @@
 			}
 		});
 	}
+
+	// FAQ disclosure icons: this block sits here, after the back-to-top block, because it
+	// belongs to the shared behavior loaded on every page; it must also run for guests,
+	// while js/index.js exits early for guests. It handles every .faq details row, not
+	// just the first; without JS, the native details still toggles and the icon stays plus.
+	const faqDetailsList = document.querySelectorAll(".faq details");
+	faqDetailsList.forEach(faqDetails => {
+		const faqIcon = faqDetails.querySelector("summary .faq-icon");
+		if (faqIcon) {
+			const setFaqIconSrc = open => {
+				faqIcon.src = open ? "./assets/minus.svg" : "./assets/plus.svg";
+			};
+			setFaqIconSrc(faqDetails.open);
+			faqDetails.addEventListener("toggle", () => {
+				setFaqIconSrc(faqDetails.open);
+			});
+		}
+	});
 })();

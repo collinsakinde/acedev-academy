@@ -26,11 +26,17 @@ header {
    auto-fit + minmax builds a responsive card grid without fixed breakpoints; explicit width: 100%
    prevents the centered flex parent from shrinking the grid to intrinsic content width. */
 .features,
-.learning-process {
+.learning-process,
+.faq {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
 	gap: var(--space-4);
 	width: 100%;
+}
+
+/* The FAQ section heading spans the full grid width while each details becomes a card. */
+.faq > h2 {
+	grid-column: 1 / -1;
 }
 
 /* CSS counters number the three learning steps automatically, avoiding hard-coded numbers in HTML. */
@@ -62,7 +68,8 @@ header {
 /* Glass surfaces with a subtle violet border lift cards off the blueprint grid while keeping
    enough contrast for body copy; padding and gaps scale fluidly via shared spacing tokens. */
 .feature,
-.process {
+.process,
+.faq details {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -80,19 +87,60 @@ header {
 		box-shadow var(--motion-base);
 }
 
+/*FAQ - Native <details>
+   Native disclosure widgets avoid a JS accordion while inheriting the global focus ring and
+   keyboard behavior; JS in global.js swaps the decorative plus/minus icon while native
+   details behavior stays JS-independent; glass cards keep the FAQ visually consistent. */
+.faq summary {
+	color: var(--text-primary);
+	font-size: var(--text-md);
+	font-weight: 600;
+	cursor: pointer;
+	display: flex;
+	width: 100%;
+	min-height: 3.5rem;
+	padding: var(--space-3);
+	justify-content: space-between;
+	list-style: none;
+	transition: background-color var(--motion-fast);
+}
+
+.faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.faq summary .faq-icon {
+	flex: 0 0 auto;
+	width: 24px;
+	height: 24px;
+}
+
+.faq details p {
+	color: var(--text-muted);
+	font-size: var(--text-sm);
+	line-height: 1.6;
+	margin: 0;
+	padding: var(--space-3);
+	border-top: 1px solid var(--border-subtle);
+}
+
 /*HOVER STATES
-   Both card types share the lift treatment on hover-capable devices and disable it under
-   reduced-motion preferences (see global.css). */
+   Feature, process, and FAQ cards share the lift treatment on hover-capable devices and
+   disable it under reduced-motion preferences (see global.css). */
 @media (hover: hover) {
 	.feature:hover,
 	.process:hover {
 		transform: translateY(-5px) scale(1.02);
 		box-shadow: 0 var(--space-2) var(--space-4) rgba(0, 0, 0, 0.5);
 	}
+
+	.faq summary:hover {
+		background-color: var(--border-subtle);
+	}
 }
 
 /*RESPONSIVE - Wide Screens
-   Cap section width so three-column cards and learning steps stay balanced on ultrawide monitors. */
+   Cap section width so feature and learning-step cards stay balanced on ultrawide monitors. */
 @media (min-width: 75rem) {
 	.container {
 		max-width: var(--container-max);

@@ -112,6 +112,14 @@
 			</nav>
 
 			<div class="page-center">
+				<!-- Session state and toast behavior depend on JavaScript; keep the notice visible without it. -->
+				<noscript>
+					<p class="noscript-note">
+						JavaScript is needed for local accounts, sign-in, and notifications.
+						The pages still render without it, but sessions won't work.
+					</p>
+				</noscript>
+
 				<!-- Guest header and marketing sections are hidden when the local session exists. -->
 				<header class="guest-only">
 					<h1>AceDev Academy</h1>
@@ -139,8 +147,9 @@
 							<h2>Learn by Building</h2>
 
 							<p>
-								AceDev Academy is being built to help you learn frontend,
-								backend, and full-stack development through hands-on projects.
+								AceDev Academy is being built to make practical technology
+								education free and accessible — from software and computer
+								science to data, security, and systems.
 							</p>
 
 							<p>
@@ -160,29 +169,56 @@
 
 							<div class="features">
 								<article class="feature">
-									<h3>Frontend Development</h3>
+									<h3>Software Engineering</h3>
 
 									<p>
-										Planned lessons on HTML, CSS, JavaScript, responsive design,
-										and accessible interfaces.
+										Planned pathways across frontend, backend, mobile, testing,
+										and DevOps — building reliable applications end to end.
 									</p>
 								</article>
 
 								<article class="feature">
-									<h3>Backend Development</h3>
+									<h3>Computer Science</h3>
 
 									<p>
-										Planned lessons on Python, APIs, databases, authentication,
-										and server-side logic.
+										Planned foundations in programming, algorithms, data
+										structures, operating systems, and computer architecture.
 									</p>
 								</article>
 
 								<article class="feature">
-									<h3>Full-Stack Development</h3>
+									<h3>Data and AI</h3>
 
 									<p>
-										Planned projects that bring frontend and backend together
-										into complete applications.
+										Planned learning in data analysis, data engineering,
+										artificial intelligence, and machine learning.
+									</p>
+								</article>
+
+								<article class="feature">
+									<h3>Cybersecurity</h3>
+
+									<p>
+										Planned courses on security fundamentals, application
+										security, network security, and defensive practice.
+									</p>
+								</article>
+
+								<article class="feature">
+									<h3>Systems and Infrastructure</h3>
+
+									<p>
+										Planned lessons on Linux, networking, cloud computing,
+										and infrastructure engineering.
+									</p>
+								</article>
+
+								<article class="feature">
+									<h3>Emerging Technologies</h3>
+
+									<p>
+										Planned exploration of robotics, blockchain, distributed
+										systems, and other evolving fields.
 									</p>
 								</article>
 							</div>
@@ -193,29 +229,104 @@
 
 							<ol class="learning-process">
 								<li class="process">
-									<h3>Learn the Fundamentals</h3>
+									<h3>Learn</h3>
 									<p>
-										Understand core concepts, tools, and ways of thinking
-										through clear, structured lessons.
+										Understand core concepts, principles, and tools through
+										clear, structured lessons. Start with the fundamentals and
+										move at your own pace.
 									</p>
 								</li>
 
 								<li class="process">
-									<h3>Apply Your Knowledge</h3>
+									<h3>Practise</h3>
 									<p>
-										Practise with exercises and small projects that grow with
-										your confidence.
+										Apply ideas through exercises and problem-solving. Small,
+										focused challenges turn new concepts into habits before
+										you tackle bigger work.
 									</p>
 								</li>
 
 								<li class="process">
-									<h3>Demonstrate Your Skills</h3>
+									<h3>Build</h3>
 									<p>
-										Build substantial projects that show what you can do,
-										rather than relying on attendance alone.
+										Develop practical projects that combine several skills at
+										once. Projects grow in complexity as your understanding
+										deepens.
+									</p>
+								</li>
+
+								<li class="process">
+									<h3>Demonstrate</h3>
+									<p>
+										Show what you can do through projects and assessments that
+										test understanding and implementation decisions, not just
+										attendance.
+									</p>
+								</li>
+
+								<li class="process">
+									<h3>Progress</h3>
+									<p>
+										Advance on demonstrated competency rather than completion
+										alone, while staying free to explore advanced material
+										whenever you are ready.
 									</p>
 								</li>
 							</ol>
+						</section>
+
+						<!-- Native <details> keeps the FAQ keyboard- and screen-reader-accessible; JS swaps the decorative plus/minus icon while native details behavior stays JS-independent. -->
+						<section class="container faq">
+							<h2>Frequently Asked Questions</h2>
+
+							<details>
+								<summary>Is AceDev Academy free?<img class="svg faq-icon" src="./assets/plus.svg" alt="" aria-hidden="true" width="24" height="24" /></summary>
+								<p>
+									Yes. Educational content is intended to remain free, and the
+									long-term goal is to make quality technology education
+									accessible regardless of financial circumstances.
+								</p>
+							</details>
+
+							<details>
+								<summary>Where is my account information stored?<img class="svg faq-icon" src="./assets/plus.svg" alt="" aria-hidden="true" width="24" height="24" /></summary>
+								<p>
+									Right now, entirely in this browser using localStorage in plain
+									text. That means no server, no email, and no password reset —
+									and you can clear it from your browser settings at any time.
+								</p>
+							</details>
+
+							<details>
+								<summary>Can I take courses today?<img class="svg faq-icon" src="./assets/plus.svg" alt="" aria-hidden="true" width="24" height="24" /></summary>
+								<p>
+									Not yet. This is the Stage 1 frontend foundation: local
+									accounts, a responsive layout, and the overall structure. The
+									curriculum on this page describes what is planned next.
+								</p>
+							</details>
+						</section>
+
+						<!-- Bottom CTA gives undecided guests concrete, honest reasons to try the local prototype. -->
+						<section class="cta container">
+							<h2>Try the Prototype — No Strings Attached</h2>
+
+							<p>
+								No email to verify, no payment, and no password stored on a
+								server. Create a local account in seconds to explore what works
+								today, then clear it from your browser whenever you like.
+							</p>
+
+							<p>
+								Everything above is the long-term plan. What is here right now is
+								a working foundation you can try before it grows.
+							</p>
+
+							<a
+								href="./signup.html"
+								class="btn-primary">
+								Create a Local Account
+							</a>
 						</section>
 
 					</div>

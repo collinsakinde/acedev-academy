@@ -552,6 +552,21 @@ footer small {
 	outline-offset: 2px;
 }
 
+/*NOSCRIPT NOTICE
+   Session state, menu, and toast rely on JS; this shared callout explains the limitation
+   without hiding page content when scripts are disabled. */
+.noscript-note {
+	max-width: min(90vw, var(--card-max));
+	margin: var(--space-3) auto 0;
+	padding: var(--space-2) var(--space-3);
+	background: var(--surface-glass);
+	border: var(--border-width) solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	color: var(--text-muted);
+	font-size: var(--text-sm);
+	text-align: center;
+}
+
 /*HOVER STATES
    Gated on hover capability so touch devices do not keep sticky hover effects after tapping. */
 @media (hover: hover) {
