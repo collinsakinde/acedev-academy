@@ -10,7 +10,7 @@ The repository is at Stage 1 of the direction in `PROJECT_VISION.md`: a static, 
 
 ### What works now
 
-- **Home (`index.html`)** — guest marketing content (hero, features, how learning works, call to action) and a personalized dashboard card with greeting, Dashboard link, and logout for signed-in visitors.
+- **Home (`index.html`)** — guest marketing content (hero, features, how learning works, FAQ, call to action) and a personalized dashboard card with greeting, Dashboard link, and logout for signed-in visitors.
 - **Sign up (`signup.html`)** — validated form with independent password visibility toggles, duplicate username/email checks, `currentUser` session creation, and toast feedback before redirecting to the dashboard.
 - **Sign in (`login.html`)** — validated login by username or email, password visibility toggle, stale-session cleanup on failed credentials, and toast feedback before redirecting to the dashboard.
 - **Dashboard (`dashboard.html`)** — personalized greeting from the local session, logout with toast feedback, and an early guest redirect before the page paints.
@@ -31,18 +31,24 @@ Authentication is simulated entirely in the browser with `localStorage` (`users`
 ├── login.html             # Sign in
 ├── signup.html            # Sign up
 ├── dashboard.html         # Basic learner dashboard
-├── assets/                # Shared SVG logo, menu, and password-toggle icons
+├── assets/                # Shared SVG logo, menu, password-toggle, and FAQ icons
 ├── css/
 │   ├── global.css         # Tokens, blueprint grid, layout, nav, footer, toast, buttons
 │   ├── index.css          # Home sections
 │   └── forms.css          # Shared sign-in/sign-up form
 └── js/
-    ├── global.js          # Session class, toast, menu, back-to-top
+    ├── global.js          # Session state, toast, menu, back-to-top, FAQ icons
     ├── index.js           # Logged-in home greeting and logout
     ├── login.js           # Sign-in validation and flow
     ├── signup.js          # Sign-up validation and flow
     └── dashboard.js       # Head session guard, greeting and logout
 ```
+
+## Live Demo
+
+Try the current Stage 1 prototype hosted on GitHub Pages: **<https://collinsakinde.github.io/acedev-academy/>**.
+
+Accounts you create on the live demo exist only in your own browser's `localStorage` in plain text; nothing is sent to a server and no accounts are shared between visitors.
 
 ## Running Locally
 
