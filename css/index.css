@@ -34,12 +34,17 @@ header {
 	width: 100%;
 }
 
-/* The FAQ section heading spans the full grid width while each details becomes a card. */
+/* The FAQ section heading spans the full grid width while each details becomes a card.
+   Explicit stretch keeps cards in each row equal in height in both collapsed and expanded states. */
+.faq {
+	align-items: stretch;
+}
+
 .faq > h2 {
 	grid-column: 1 / -1;
 }
 
-/* CSS counters number the three learning steps automatically, avoiding hard-coded numbers in HTML. */
+/* CSS counters number the learning steps automatically, avoiding hard-coded numbers in HTML. */
 .learning-process {
 	list-style: none;
 	margin: 0;
@@ -68,8 +73,7 @@ header {
 /* Glass surfaces with a subtle violet border lift cards off the blueprint grid while keeping
    enough contrast for body copy; padding and gaps scale fluidly via shared spacing tokens. */
 .feature,
-.process,
-.faq details {
+.process {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -90,7 +94,24 @@ header {
 /*FAQ - Native <details>
    Native disclosure widgets avoid a JS accordion while inheriting the global focus ring and
    keyboard behavior; JS in global.js swaps the decorative plus/minus icon while native
-   details behavior stays JS-independent; glass cards keep the FAQ visually consistent. */
+   details behavior stays JS-independent. FAQ details own their card rule instead of sharing
+   .feature/.process so padding is 0 on the card and lives on summary/p: the summary becomes
+   a full-width click target and the divider runs edge to edge. Block flow avoids flex
+   centering shrinking the answer paragraph, and align-self: stretch keeps row heights equal
+   as cards open and close. */
+.faq details {
+	display: block;
+	align-self: stretch;
+	margin: 0;
+	padding: 0;
+	border: var(--border-width) solid var(--border-subtle);
+	border-radius: var(--radius-lg);
+	background: var(--surface-glass);
+	backdrop-filter: blur(var(--space-2));
+	-webkit-backdrop-filter: blur(var(--space-2));
+	box-shadow: var(--shadow-card);
+}
+
 .faq summary {
 	color: var(--text-primary);
 	font-size: var(--text-md);
@@ -100,8 +121,12 @@ header {
 	width: 100%;
 	min-height: 3.5rem;
 	padding: var(--space-3);
+	gap: var(--space-2);
 	justify-content: space-between;
+	align-items: center;
 	list-style: none;
+	border-top-left-radius: inherit;
+	border-top-right-radius: inherit;
 	transition: background-color var(--motion-fast);
 }
 
@@ -120,13 +145,15 @@ header {
 	font-size: var(--text-sm);
 	line-height: 1.6;
 	margin: 0;
+	width: 100%;
 	padding: var(--space-3);
-	border-top: 1px solid var(--border-subtle);
+	border-top: var(--border-width) solid var(--border-subtle);
 }
 
 /*HOVER STATES
-   Feature, process, and FAQ cards share the lift treatment on hover-capable devices and
-   disable it under reduced-motion preferences (see global.css). */
+   Feature and process cards lift on hover-capable devices while FAQ highlights only its
+   summary row so cards never shift when readers scan questions; reduced-motion disables
+   feature/process transforms globally (see global.css). */
 @media (hover: hover) {
 	.feature:hover,
 	.process:hover {
