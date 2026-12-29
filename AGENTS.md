@@ -21,6 +21,12 @@ A proposed commit is only required for plans that produce file changes; informat
 
 Never commit, amend, push, or change git configuration without explicit approval. Push is an explicit request only, not an automatic step; Collins has authorized pushing immediately after every approved commit, so commit and `git push origin main` in the same step without batching across builds. Never discard or overwrite uncommitted user work.
 
+### Git staging and commit-message safety
+- Stage **explicit paths only** (`git add index.html css/index.css ...`). Never run `git add .` or `git add -A`: session exports (`session-*.md`), temporary patches, or untracked files from other tools can sit in the repo root and must never be committed.
+- Pass subject and body as **two separate `-m` flags**: `git commit -m "Subject" -m "Body"`. Never combine them into one string or leave words like `"and body"` in the subject. Check `git log -1 --format='%s%n%b'` after committing and before pushing. Never amend a pushed commit to fix a message; fix it on the next commit.
+- When two uncommitted builds are stacked in the working tree and Collins asks to commit the earlier one first: back up every modified/new file to `/tmp` first, reconstruct build 1 from `HEAD` into place, verify and commit + push it, then restore the backed-up tree, verify byte-identical restoration, and commit + push build 2. Never use `git checkout -- .` without a verified `/tmp` backup.
+- Honor explicit holds ("don't commit yet", "I have to review first") even when build mode is active.
+
 ## 3. Mandatory Comment System
 Use **section + decision comments** in every file:
 - Explain what each section does, why non-obvious choices were made, accessibility intent, and prototype caveats.
@@ -28,23 +34,39 @@ Use **section + decision comments** in every file:
 - Syntax: HTML `<!-- ... -->`, CSS `/* ... */` banners and notes, JavaScript `//`.
 - Apply the same system to every new or edited file, including verification of comment delimiter balance.
 - Documentation/comment-only passes must not change code tokens or behavior; verify with a comment-stripped diff against `HEAD`.
+- XML/HTML comments must never contain `--` inside the comment text (breaks XML/SVG validity and naive comment-stripping regexes); SVG comments go before `<svg>` and are checked with an XML parser.
+- End every text file (including `.svg`, `.css`, `.js`, `.html`, `.md`) with a trailing newline so diffs never show `\ No newline at end of file`.
+- Toggle icon pairs (such as `assets/plus.svg` and `assets/minus.svg`) must share the same `viewBox`, fill/stroke model, stroke width, and relative shape size so swapping `src` on click never causes a visual jump in weight or size. Do not mix filled Bootstrap-style and stroked Lucide-style icons in one toggle pair. Older assets (`menu-*.svg`) may lack comments; leave them untouched outside an explicit task.
 
 ## 4. Verification
-Run these checks after every build (headless Chromium is available; jsdom and an automated test suite are not installed):
+Run these checks after every build **before committing or pushing** (headless Chromium is available; jsdom and an automated test suite are not installed). If Collins commits directly or commits ahead of you, still run them against `HEAD` before reporting on that commit:
 - `for f in js/*.js; do node --check "$f"; done` — JS syntax.
-- HTML: balanced nesting, no duplicate IDs, all local `href`/`src` targets exist, balanced `<!-- -->` markers.
+- HTML: balanced nesting, no duplicate IDs, all local `href`/`src` targets exist, balanced `<!-- -->` markers, no `--` inside comment text.
 - JavaScript: every `getElementById(...)` ID exists in some HTML page.
-- CSS: balanced `{}` braces and `/* */` markers; effective shared rules unchanged when refactoring.
+- CSS: balanced `{}` braces and `/* */` markers; effective shared rules unchanged when refactoring. Also inspect shared selectors by hand: a selector added to a shared group rule inherits **every** property in that block (padding, `align-items`, `gap`, `transition`), not just the one you wanted.
+- SVG: parse every new/edited `.svg` with an XML parser (`python3 -c 'import xml.etree.ElementTree as ET,sys; [ET.parse(p) for p in sys.argv[1:]]' assets/*.svg`) and verify trailing newlines.
 - Comment-stripped diff vs `HEAD` to confirm only intended code changes (or zero code changes on comment-only passes).
-- Headless browser smoke test: serve the folder with `python3 -m http.server 8000`, then run Chromium with `--headless --no-sandbox --no-zygote --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --user-data-dir=/tmp/acedev-smoke/profile --dump-dom` on each page; confirm the guest dashboard redirects to `login.html` and local assets return 200. Only `ubuntu24` may be used for project/browser work in proot; never log in to `ubuntu` unless Collins explicitly says so. When the shell runs as root (`uid=0`), `proot`/`proot-distro` fails with `execve("/usr/bin/bash")`, so execute `/data/data/com.termux/files/usr/lib/chromium/chrome` directly (mode `0700 root:root`); from a non-root Termux shell, use `proot-distro login ubuntu24 -- /data/data/com.termux/files/usr/bin/chromium-browser ...`.
-- Report the diff stat and accurately state what was and was not verified, explicitly noting whether browser smoke tests were run and their outcome.
+- Headless browser smoke test: serve the folder with `python3 -m http.server 8000`, then run Chromium with `--headless --no-sandbox --no-zygote --disable-gpu --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom` on each page; confirm the guest dashboard redirects to `login.html` and local assets return 200. Only `ubuntu24` may be used for project/browser work in proot; never log in to `ubuntu` unless Collins explicitly says so. When the shell runs as root (`uid=0`), `proot`/`proot-distro` fails with `execve("/usr/bin/bash")`, so execute `/data/data/com.termux/files/usr/lib/chromium/chrome` directly (mode `0700 root:root`); from a non-root Termux shell, use `proot-distro login ubuntu24 -- /data/data/com.termux/files/usr/bin/chromium-browser ...`.
+- **Server and `--dump-dom` pitfalls (hit in practice — do not repeat):**
+  - Put `python3 -m http.server 8000 >/tmp/acedev-server.log 2>&1 &` on its **own line**, never `cd ... && python3 -m http.server ... &` — `&&` backgrounds a subshell, so killing `$!` orphans Python listening on port 8000. `trap` and explicitly `kill "$PID"; wait "$PID"` at the end, then verify the port is closed (`curl --max-time 2` fails).
+  - Run Chromium **sequentially** with a **per-page** profile directory (`--user-data-dir=/tmp/acedev-smoke/profile-$page`) so profiles never lock or write partial DOMs. Check each dump file exists, is non-empty, and contains `</html>` before asserting on it.
+  - Strip HTML comments before substring checks on source or DOM: comments in this repo mention `<details>`, so naive `.count("<details>")` counts comments too. Count `<summary>`/parsed tags instead.
+  - `--dump-dom` only captures load-time state. It **cannot click** `<summary>`, password toggles, the hamburger menu, or logout buttons, and **cannot verify that an icon `src` actually swaps on click**.
+- Report the diff stat and accurately state what was and was not verified, explicitly noting whether browser smoke tests were run and their outcome. Never write "verified" for a click-driven behavior you only inspected statically.
 - Ask before starting or leaving a background server running; stop test servers after use unless asked.
 
 ### When to add test tooling
-Do not install test packages while the static checks above and headless `--dump-dom` smoke tests cover the codebase. Flag to the user and propose setup when:
-- **Zero-dependency Node script (`scripts/verify.mjs`, `node --test`)**: manual static checks become repetitive or error-prone (shared CSS/JS refactors, more than ~20 source files, or recurring regressions). Codifies JS syntax, HTML nesting/IDs/refs, CSS/comment balance, JS ID cross-checks, and comment-stripped diffs in one command; no packages.
-- **jsdom (`npm install --save-dev jsdom`)**: repeatable Node-level unit tests are needed for DOM/localStorage logic (corrupted-storage guards, duplicate checks, validation messages, toast fallback) without a browser. Keep `node_modules/` ignored; jsdom cannot verify navigation, layout, or painting, so browser smoke tests still cover those.
-- **playwright-core (in `/tmp` or devDependencies, pointed at `/data/data/com.termux/files/usr/bin/chromium-browser` or `/data/data/com.termux/files/usr/lib/chromium/chrome` when running as root, with `PLAYWRIGHT_BROWSERS_PATH=0`, no browser download)**: interactive flows need automatic verification (signup → login → logout, password toggles, mobile menu, toast timing) or `--dump-dom` checks are no longer enough.
+Ask Collins and get approval before installing any package. Do not install test packages while static checks and headless `--dump-dom` smoke tests cover the codebase. Flag to Collins and propose setup when:
+- **Zero-dependency Node script (`scripts/verify.mjs`, `node --test`)**: manual static checks become repetitive or error-prone (shared CSS/JS refactors, more than ~20 source files, recurring static-check mistakes, or more than 2 models/agents touching the repo). Codifies JS syntax, HTML nesting/IDs/refs, CSS/comment balance, JS ID cross-checks, SVG XML validation, trailing newlines, and comment-stripped diffs in one command; no packages. Worth proposing now: these manual checks have already been skipped or miswritten after builds.
+- **jsdom (`npm install --save-dev jsdom`, keep `node_modules/` ignored)**: repeatable Node-level unit tests are needed for DOM/localStorage logic (corrupted-storage guards, duplicate checks, validation messages, toast fallback) without a browser. jsdom cannot verify navigation, layout, painting, or real `<details>` toggling, so browser checks still cover those.
+- **playwright-core**: propose whenever a build adds or changes **click-driven behavior** that `--dump-dom` cannot observe — `<details>` open/close icon swapping (`plus.svg` ↔ `minus.svg`), password visibility toggles, mobile menu open/close + Escape/outside click, toast `onDone` redirects — or whenever another model's commit already shipped such behavior unverified by clicks.
+  - Keep the repo dependency-free: install to `/tmp` only after approval (`npm install --prefix /tmp/acedev-tools playwright-core`), set `PLAYWRIGHT_BROWSERS_PATH=0` (never download a browser), and pass `executablePath` to the system Chromium (when `uid=0`: `/data/data/com.termux/files/usr/lib/chromium/chrome`; non-root Termux: run via `proot-distro login ubuntu24 -- ...` pointing at `/data/data/com.termux/files/usr/bin/chromium-browser`).
+  - Launch with `args: ["--no-sandbox", "--no-zygote", "--disable-gpu", "--disable-dev-shm-usage"]` against a temporary `python3 -m http.server 8000` (killed in `finally`/`trap` and port verified closed).
+  - Minimum click assertions for icon-toggled `<details>` (FAQ):
+    1. Initial load: each `details.open === false` and each `.faq-icon` `src` ends with `assets/plus.svg`.
+    2. Click `summary`: after the `toggle` event, `details.open === true` and `.faq-icon` `src` ends with `assets/minus.svg`.
+    3. Click `summary` again: `details.open === false` and `.faq-icon` `src` returns to `assets/plus.svg`.
+    4. Native accessibility check: `summary` click works without JS-only disclosure (hide/disable `src` swapping mentally: `details.open` must change regardless of icon loading).
 
 ## 5. Code Conventions
 - Tabs for indentation; no build step or external packages.
@@ -53,9 +75,26 @@ Do not install test packages while the static checks above and headless `--dump-
 - `body.is-logged-in` (set in `js/global.js`) drives `.auth-only` / `.guest-only` visibility in `css/global.css`.
 - Use `window.location.replace(...)` for history-safe post-auth and logout redirects; `window.location.reload()` on the home page logout intentionally restores guest views.
 - Shared `<main>` centering lives in `.page-center > main` in `css/global.css`; shared `.dashboard-card` lives in `css/global.css`; shared auth form rules live in `css/forms.css`. Do not duplicate shared rules across page-specific files.
+- **Do not add components with different internal structure to a shared card rule just to reuse its border/background.** Example hit in Build 3: `.faq details` was added to `.feature, .process` in `css/index.css` and inherited `padding: var(--space-4) var(--space-3)`, `gap`, and `align-items: center`, causing double padding with `.faq summary`'s padding, a divider border that stops short of the card edges, and hover/transition props the FAQ doesn't use. Write standalone rules for components with different internal structure and explain why in a decision comment.
+- Clickable accordion rows: put `padding: 0` on `<details>` and padding on `<summary>` so the click target spans the full card width; set `display: flex; justify-content: space-between; align-items: center;` on `<summary>` and hide default markers (`list-style: none`, `summary::-webkit-details-marker { display: none; }`) so text and icon align vertically and native marker doesn't double the icon.
+- Use design tokens (`var(--border-width)`, `var(--border-subtle)`, `var(--space-*)`) rather than hardcoded `1px` or one-off hex colors; new `.btn-*` variants must get matching `@media (max-width: 58rem)` width rules and respect `prefers-reduced-motion`.
+- Keep interactive enhancements **progressively enhanced**: native `<details>`/`<summary>` disclosure and links must work with JavaScript disabled (hence the `.noscript-note` banner and `<noscript>` handling — keep its copy honest and consistent across all 4 pages). Put enhancements that guests see (such as `.faq` icon swapping inside guest-only home content) in `js/global.js` or a non-auth-gated script — `js/index.js` returns early when `!document.body.classList.contains("is-logged-in")`, so guest-only features put there never run.
+- Keep heading/step copy and code comments in sync when counts change (Build 3 added 5 learning stages while a comment still said "three learning steps"; also check CSS `.learning-process` comment/heading references).
 - Defensively parse `localStorage` (`try/catch`, array/type guards) because stored data may be corrupted.
 - Keep commit messages concise in the existing style: short imperative subject plus an explanatory body.
 
-## 6. Communication
+## 6. Continuity Across Models, Compaction, and Connection Glitches
+Collins switches models and apps when one agent is unavailable or context compacts. Assume the next agent knows only what is on disk and in `AGENTS.md`.
+- **Before compaction, handoff, or stopping mid-build**, end with a compact status block:
+  - `git status -sb`, `git log --oneline -3`, and `git diff --stat` results.
+  - Exact modified/untracked files and which build each belongs to (distinguish Collins's files/exports from build files).
+  - Which checks were actually run and which were not (explicitly separate static checks, `--dump-dom` smoke tests, and click tests).
+  - Approved commit subject/body awaiting execution, and the exact open decisions Collins still needs to make.
+- **On taking over from another model**, never trust prior chat summaries or commit messages over disk state. Inspect `git log --oneline -5`, `git status --short`, and `git diff HEAD --stat` first; read any uncommitted work before touching or reverting anything, and never overwrite uncommitted work to make `HEAD` clean.
+- **When reviewing another model's commit**, check for the failure modes recorded here: commit message formatting mistakes, files staged accidentally (`session-*.md`, `.patch`), untracked assets forgotten (`assets/*.svg` added to HTML/JS but not committed), missing trailing newlines, `--` inside SVG/HTML comments, shared CSS selector side effects, missing mobile/reduced-motion rules, guest-only features placed in auth-gated scripts, and behaviors claimed as verified that were only checked statically.
+- **During app/queue glitches** (repeated pings like "pickle?" arriving in bursts or out of order): respond with a single short acknowledgment line and **no tool calls** unless Collins gives a new instruction. Never treat a delayed or duplicate message as permission to build, commit, or push. Remind Collins that switching the app's Plan/Build toggle (not asking in chat) is what unlocks write access.
+
+## 7. Communication
 - Address the user as **Collins** in every interaction, including while working on code, plans, and commits.
 - The assistant may go by **Pickle** when it feels natural.
+- Explain *why* changes are needed in plain English (not just selector names) when proposing fixes, especially when Collins is learning CSS/JS or reviewing another model's work, and give concrete visual options before touching shared layout.
