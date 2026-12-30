@@ -133,6 +133,7 @@
 								name="name"
 								placeholder="Enter your full name"
 								autocomplete="name"
+								enterkeyhint="next"
 								required />
 						</div>
 
@@ -145,6 +146,10 @@
 								placeholder="Choose a username"
 								autocomplete="username"
 								pattern="[A-Za-z0-9]{3,}"
+								autocapitalize="off"
+								minlength="3"
+								spellcheck="false"
+								enterkeyhint="next"
 								required />
 						</div>
 
@@ -156,6 +161,9 @@
 								name="email"
 								placeholder="yourname@example.com"
 								autocomplete="email"
+								autocapitalize="off"
+								spellcheck="false"
+								enterkeyhint="next"
 								required />
 						</div>
 
@@ -172,6 +180,7 @@
 									minlength="8"
 									maxlength="16"
 									autocomplete="new-password"
+									enterkeyhint="next"
 									required />
 								<button
 									type="button"
@@ -187,7 +196,6 @@
 										height="32" />
 								</button>
 							</div>
-
 						</div>
 
 						<div class="form-group">
@@ -203,6 +211,7 @@
 									minlength="8"
 									maxlength="16"
 									autocomplete="new-password"
+									enterkeyhint="go"
 									required />
 								<button
 									type="button"
@@ -288,7 +297,9 @@
 						id="back-to-top">
 						<span
 							class="back-to-top-arrow"
-							aria-hidden="true">↑</span>
+							aria-hidden="true"
+							>↑</span
+						>
 						Go to top
 					</button>
 				</div>

@@ -48,24 +48,39 @@
 		// The form uses novalidate so custom messages can be routed through the toast consistently.
 		e.preventDefault();
 
-		// Report only the first invalid field's message and move focus there for keyboard users.
-		let firstInvalid = null;
-		let firstMessage = "";
-		const fields = form.querySelectorAll("input");
+		// Report one invalid field at a time through the toast. If Enter triggers submit from a valid
+		// middle field, move to the next field instead of jumping to a later invalid one; validate
+		// the whole form in order when submitting from the last field or the submit button.
+		const fields = Array.from(form.querySelectorAll("input"));
+		const active = document.activeElement;
+		const activeField = fields.includes(active) ? active : null;
+		const getInvalidMessage = field =>
+			field.checkValidity() ? "" : field.validationMessage;
 
-		fields.forEach(field => {
-			if (!field.checkValidity()) {
-				if (!firstInvalid) {
-					firstInvalid = field;
-					firstMessage = field.validationMessage;
-				}
+		const reportInvalid = field => {
+			showLoginError(getInvalidMessage(field));
+			field.focus();
+		};
+
+		if (activeField) {
+			const activeMessage = getInvalidMessage(activeField);
+			if (activeMessage) {
+				reportInvalid(activeField);
+				return;
 			}
-		});
 
-		if (firstInvalid) {
-			showLoginError(firstMessage);
-			firstInvalid.focus();
-			return;
+			const nextField = fields[fields.indexOf(activeField) + 1];
+			if (nextField) {
+				nextField.focus();
+				return;
+			}
+		}
+
+		for (const field of fields) {
+			if (getInvalidMessage(field)) {
+				reportInvalid(field);
+				return;
+			}
 		}
 
 		const login = document.getElementById("username").value.trim();
@@ -109,8 +124,9 @@
 		// before replace() navigates so Back cannot return to the sign-in form while logged in.
 		localStorage.setItem("currentUser", JSON.stringify(user));
 
+		const welcomeName = typeof user.name === "string" ? user.name : "there";
 		if (window.showToast) {
-			window.showToast(`Welcome back, ${user.name}!`, () => {
+			window.showToast(`Welcome back, ${welcomeName}!`, () => {
 				window.location.replace("./dashboard.html");
 			});
 		} else {

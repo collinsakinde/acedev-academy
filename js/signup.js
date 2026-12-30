@@ -52,32 +52,44 @@
 		e.preventDefault();
 
 		const passwordInput = document.getElementById("password");
-		const fields = form.querySelectorAll("input");
-		let firstInvalid = null;
-		let firstMessage = "";
+		// Report one invalid field at a time through the toast. If Enter triggers submit from a valid
+		// middle field, move to the next field instead of jumping to a later invalid one; validate
+		// the whole form in order when submitting from the last field or the submit button.
+		const fields = Array.from(form.querySelectorAll("input"));
+		const active = document.activeElement;
+		const activeField = fields.includes(active) ? active : null;
+		const getInvalidMessage = field => {
+			if (field.id === "confirm-password" && field.value !== passwordInput.value) {
+				return "Passwords do not match.";
+			}
 
-		// Stop at the first problem so one clear toast message is shown and focus lands on that field.
-		fields.forEach(field => {
-			if (firstInvalid) return;
+			return field.checkValidity() ? "" : field.validationMessage;
+		};
 
-			if (field.id === "confirm-password") {
-				if (field.value !== passwordInput.value) {
-					firstInvalid = field;
-					firstMessage = "Passwords do not match.";
-				}
+		const reportInvalid = field => {
+			showSignupError(getInvalidMessage(field));
+			field.focus();
+		};
+
+		if (activeField) {
+			const activeMessage = getInvalidMessage(activeField);
+			if (activeMessage) {
+				reportInvalid(activeField);
 				return;
 			}
 
-			if (!field.checkValidity()) {
-				firstInvalid = field;
-				firstMessage = field.validationMessage;
+			const nextField = fields[fields.indexOf(activeField) + 1];
+			if (nextField) {
+				nextField.focus();
+				return;
 			}
-		});
+		}
 
-		if (firstInvalid) {
-			showSignupError(firstMessage);
-			firstInvalid.focus();
-			return;
+		for (const field of fields) {
+			if (getInvalidMessage(field)) {
+				reportInvalid(field);
+				return;
+			}
 		}
 
 		// Guard against missing, non-array, or corrupted user data in localStorage.

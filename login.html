@@ -4,7 +4,7 @@
 		<meta charset="UTF-8" />
 		<meta
 			name="viewport"
-			content="width=device-width,initial-scale=1.0" />
+			content="width=device-width, initial-scale=1.0" />
 		<meta
 			name="theme-color"
 			content="#09090f" />
@@ -136,6 +136,9 @@
 								name="username"
 								placeholder="Enter your username or email address"
 								autocomplete="username"
+								autocapitalize="off"
+								spellcheck="false"
+								enterkeyhint="next"
 								required />
 						</div>
 
@@ -152,6 +155,7 @@
 									minlength="8"
 									maxlength="16"
 									autocomplete="current-password"
+									enterkeyhint="go"
 									required />
 								<button
 									type="button"
@@ -232,7 +236,9 @@
 						id="back-to-top">
 						<span
 							class="back-to-top-arrow"
-							aria-hidden="true">↑</span>
+							aria-hidden="true"
+							>↑</span
+						>
 						Go to top
 					</button>
 				</div>
