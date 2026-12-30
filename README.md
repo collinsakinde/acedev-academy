@@ -14,8 +14,10 @@ The repository is at Stage 1 of the direction in `PROJECT_VISION.md`: a static, 
 - **Sign up (`signup.html`)** — validated form with independent password visibility toggles, duplicate username/email checks, `currentUser` session creation, and toast feedback before redirecting to the dashboard; already signed-in visitors are redirected to the dashboard before the form paints.
 - **Sign in (`login.html`)** — validated login by username or email, password visibility toggle, stale-session cleanup on failed credentials, and toast feedback before redirecting to the dashboard; already signed-in visitors are redirected to the dashboard before the form paints.
 - **Dashboard (`dashboard.html`)** — personalized greeting from the local session, logout with toast feedback, and an early guest redirect before the page paints.
+- **Custom 404 page (`404.html`)** — GitHub Pages not-found page that reuses the shared navigation, footer, and card styling, with links back to Home and Sign in.
 - **Shared foundation** — Obsidian + Violet/Cyan dark theme with semantic design tokens, a masked blueprint grid and layered ambient glow, glass surfaces for nav/cards/footer, fluid typography and spacing, sticky responsive nav with session-aware links, skip link, `#toast` notifications (success and error), mobile menu, lavender pill back-to-top button, and shared SVG icons.
 - **Footer** — three zones: brand and an honest Stage 1 prototype note, links to [The Odin Project](https://www.theodinproject.com/), [freeCodeCamp](https://www.freecodecamp.org/), and [MDN Web Docs](https://developer.mozilla.org/) (opening in new tabs), and the back-to-top control; arranged in columns on wide screens and stacked centrally on mobile.
+- **Link previews and canonical URLs** — Open Graph and Twitter summary card metadata plus canonical URLs on all four pages (`noindex` on `dashboard.html` and `404.html` so personal or missing URLs stay out of search indexes).
 
 ### Prototype authentication note
 
@@ -31,6 +33,7 @@ Authentication is simulated entirely in the browser with `localStorage` (`users`
 ├── login.html             # Sign in
 ├── signup.html            # Sign up
 ├── dashboard.html         # Basic learner dashboard
+├── 404.html               # Custom GitHub Pages not-found page
 ├── assets/                # Shared SVG logo, menu, password-toggle, and FAQ icons
 ├── css/
 │   ├── global.css         # Tokens, blueprint grid, layout, nav, footer, toast, buttons
@@ -71,7 +74,7 @@ There are no npm dependencies or installed test packages. Run the dependency-fre
 node scripts/verify.mjs
 ```
 
-It checks JavaScript syntax, HTML tag nesting, unique IDs, local `href`/`src` targets and anchors, HTML/SVG comment rules, `getElementById` references, CSS brace/comment balance, SVG XML validity (also parsed with Python's `xml.etree.ElementTree` when `python3` is available), trailing newlines, and session-guard script placement.
+It checks JavaScript syntax, HTML tag nesting, unique IDs, local `href`/`src` targets and anchors, HTML/SVG comment rules, `getElementById` references, CSS brace/comment balance, SVG XML validity (also parsed with Python's `xml.etree.ElementTree` when `python3` is available), trailing newlines, session-guard script placement, canonical/Open Graph/Twitter metadata, and `404.html` metadata rules.
 
 Pages are also checked in a browser for layout, navigation, and session behavior (the script above does not replace browser checks).
 

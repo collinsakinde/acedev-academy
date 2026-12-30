@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+
+		<!-- GitHub Pages serves 404.html at whatever mistyped URL was requested (even nested like
+		     /acedev-academy/foo/bar). Placing a <base> tag here, before any <link> or <a> exists in the DOM,
+		     makes every ./ relative URL below resolve from the site root instead of the mistyped folder.
+		     Path prefix (not hostname) decides the mount: "/acedev-academy/" on Pages project URLs or subpath
+		     previews, "/" on root-mounted servers and custom domains, and no <base> at all on file://. -->
+		<script>
+			if (location.protocol !== "file:") {
+				const base = document.createElement("base");
+				base.href = location.pathname.startsWith("/acedev-academy/") ? "/acedev-academy/" : "/";
+				document.head.appendChild(base);
+			}
+		</script>
+
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="theme-color"
+			content="#09090f" />
+		<meta
+			name="description"
+			content="The page you requested could not be found on AceDev Academy." />
+
+		<!-- Error pages are excluded from search indexes and declare no canonical URL. -->
+		<meta
+			name="robots"
+			content="noindex" />
+		<title>Page not found — AceDev Academy</title>
+
+		<!-- Reuses global.css, the shared nav/footer, and .dashboard-card so the 404 page needs no custom CSS. -->
+		<link
+			rel="stylesheet"
+			href="./css/global.css" />
+		<link
+			rel="icon"
+			href="./assets/logo.svg" />
+	</head>
+
+	<body class="centered-page">
+		<a
+			class="skip-link"
+			href="#main-content"
+			>Skip to content
+		</a>
+
+		<div
+			id="toast"
+			aria-live="polite"
+			aria-atomic="true">
+			<span></span>
+			<button
+				type="button"
+				id="toast-close"
+				aria-label="Dismiss notification"
+				disabled>
+				×
+			</button>
+		</div>
+
+		<div class="page-wrapper">
+			<!-- Shared nav: no aria-current here because a missing URL is never one of the navigation pages. -->
+			<nav aria-label="Main navigation">
+				<a
+					class="logo"
+					href="./index.html"
+					aria-label="AceDev home">
+					<img
+						class="svg"
+						src="./assets/logo.svg"
+						alt="AceDev Academy Logo"
+						width="36"
+						height="36" />
+				</a>
+
+				<button
+					id="menu-toggle"
+					type="button"
+					aria-label="Open navigation"
+					aria-controls="nav-list"
+					aria-expanded="false">
+					<img
+						class="svg"
+						src="./assets/menu-open.svg"
+						alt=""
+						aria-hidden="true"
+						width="32"
+						height="32" />
+				</button>
+
+				<ul
+					id="nav-list"
+					role="list">
+					<li><a href="./index.html">Home</a></li>
+
+					<li class="auth-only">
+						<a href="./dashboard.html">Dashboard</a>
+					</li>
+
+					<li class="guest-only">
+						<a href="./login.html">Login</a>
+					</li>
+
+					<li class="guest-only">
+						<a
+							href="./signup.html"
+							class="btn-primary"
+							>Sign up
+						</a>
+					</li>
+				</ul>
+			</nav>
+
+			<div class="page-center">
+				<noscript>
+					<p class="noscript-note">
+						JavaScript is needed for local accounts, sign-in, and notifications.
+						The pages still render without it, but sessions won't work.
+					</p>
+				</noscript>
+
+				<main
+					id="main-content"
+					tabindex="-1">
+					<section
+						class="dashboard-card"
+						aria-labelledby="not-found-heading">
+						<h1 id="not-found-heading">Page not found</h1>
+						<p>Error 404 — the page you asked for doesn't exist or the link is out of date.</p>
+						<a
+							href="./index.html"
+							class="btn-primary">
+							Go to Home
+						</a>
+						<a
+							href="./login.html"
+							class="btn-secondary">
+							Sign in
+						</a>
+					</section>
+				</main>
+			</div>
+
+			<footer>
+				<div class="footer-brand">
+					<p>© 2026 AceDev Academy</p>
+					<small>Stage 1 prototype — accounts stay in this browser.</small>
+				</div>
+
+				<nav
+					class="footer-links"
+					aria-label="Learning resources (opens in new tabs)">
+					<ul role="list">
+						<li>
+							<a
+								href="https://www.theodinproject.com/"
+								target="_blank"
+								rel="noopener noreferrer">
+								The Odin Project
+							</a>
+						</li>
+						<li>
+							<a
+								href="https://www.freecodecamp.org/"
+								target="_blank"
+								rel="noopener noreferrer">
+								freeCodeCamp
+							</a>
+						</li>
+						<li>
+							<a
+								href="https://developer.mozilla.org/"
+								target="_blank"
+								rel="noopener noreferrer">
+								MDN Web Docs
+							</a>
+						</li>
+					</ul>
+				</nav>
+
+				<div class="footer-utility">
+					<button
+						type="button"
+						id="back-to-top">
+						<span
+							class="back-to-top-arrow"
+							aria-hidden="true">↑</span>
+						Go to top
+					</button>
+				</div>
+			</footer>
+		</div>
+
+		<!-- Deferred global.js enables session-aware nav classes, mobile menu, and back-to-top. -->
+		<script
+			src="./js/global.js"
+			defer></script>
+	</body>
+</html>

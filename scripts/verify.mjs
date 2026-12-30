@@ -134,6 +134,7 @@ const htmlFiles = fs
 const pageIds = new Map();
 const allIds = new Set();
 const pageScripts = new Map();
+const pageTags = new Map();
 
 runSection(`HTML nesting, IDs, local refs, and comments (${htmlFiles.length} pages)`, () => {
 	if (htmlFiles.length === 0) {
@@ -204,6 +205,7 @@ runSection(`HTML nesting, IDs, local refs, and comments (${htmlFiles.length} pag
 
 		pageIds.set(label, ids);
 		pageScripts.set(label, scripts);
+		pageTags.set(label, tags);
 	}
 
 	// Second pass resolves cross-page #fragment links regardless of file iteration order.
@@ -417,6 +419,74 @@ runSection("Session script loading conventions", () => {
 	assertBlockingHeadGuard("login.html", "./js/auth-guard.js");
 	assertBlockingHeadGuard("signup.html", "./js/auth-guard.js");
 	assertBlockingHeadGuard("dashboard.html", "./js/dashboard.js");
+});
+
+// ---------------------------------------------------------------------------
+// 7. Canonical URLs, social preview meta, and custom 404 metadata
+//    (add future public member pages such as profile.html or plan.html to expectedCanonical once built)
+// ---------------------------------------------------------------------------
+const expectedCanonical = new Map([
+	["index.html", "https://collinsakinde.github.io/acedev-academy/"],
+	["login.html", "https://collinsakinde.github.io/acedev-academy/login.html"],
+	["signup.html", "https://collinsakinde.github.io/acedev-academy/signup.html"],
+	["dashboard.html", "https://collinsakinde.github.io/acedev-academy/dashboard.html"]
+]);
+
+runSection("Canonical, social meta, and 404 rules", () => {
+	for (const [page, canonicalUrl] of expectedCanonical) {
+		const tags = (pageTags.get(page) || []).filter(t => !t.error);
+		if (tags.length === 0) {
+			errors.push(`${page}: missing HTML file`);
+			continue;
+		}
+
+		const canonicals = tags.filter(t => t.name === "link" && t.attrs.rel === "canonical");
+		if (canonicals.length !== 1 || canonicals[0].attrs.href !== canonicalUrl) {
+			errors.push(`${page}: expected one canonical link to ${canonicalUrl}, found ${canonicals.map(c => c.attrs.href).join(", ") || "none"}`);
+		}
+
+		const meta = new Map();
+		for (const t of tags) {
+			if (t.name !== "meta") continue;
+			const key = t.attrs.property || t.attrs.name;
+			if (key) meta.set(key, t.attrs.content || "");
+		}
+
+		for (const key of ["og:type", "og:site_name", "og:title", "og:description", "og:url", "twitter:card"]) {
+			if (!meta.get(key)) errors.push(`${page}: missing or empty ${key} meta`);
+		}
+		if (meta.get("og:type") !== "website") errors.push(`${page}: og:type must be "website"`);
+		if (meta.get("og:site_name") !== "AceDev Academy") errors.push(`${page}: og:site_name must be "AceDev Academy"`);
+		if (meta.get("og:url") !== canonicalUrl) errors.push(`${page}: og:url (${meta.get("og:url")}) must equal canonical (${canonicalUrl})`);
+		if (meta.get("twitter:card") !== "summary") errors.push(`${page}: twitter:card must be "summary"`);
+	}
+
+	const dashboardRobots = (pageTags.get("dashboard.html") || []).filter(t => t.name === "meta" && t.attrs.name === "robots");
+	if (!dashboardRobots.some(t => (t.attrs.content || "").includes("noindex"))) {
+		errors.push('dashboard.html: expected <meta name="robots" content="noindex">');
+	}
+
+	const nfTags = (pageTags.get("404.html") || []).filter(t => !t.error);
+	if (nfTags.length === 0) {
+		errors.push("404.html: missing custom not-found page");
+	} else {
+		const nfMeta = new Map(nfTags.filter(t => t.name === "meta" && t.attrs.name).map(t => [t.attrs.name, t.attrs.content || ""]));
+		if (!(nfMeta.get("robots") || "").includes("noindex")) errors.push('404.html: must include <meta name="robots" content="noindex">');
+		if (nfTags.some(t => t.name === "link" && t.attrs.rel === "canonical")) errors.push("404.html: must not declare a canonical link");
+		if (nfTags.some(t => t.name === "base" && t.attrs.href)) {
+			// A static <base href> breaks subpath previews and file:// opens; the inline script sets it dynamically.
+			errors.push("404.html: use the dynamic inline base script rather than a static base href tag");
+		}
+		if (nfTags.some(t => t.attrs["aria-current"] === "page")) {
+			errors.push('404.html: no nav link should have aria-current="page" on a missing URL');
+		}
+	}
+
+	// aria-current="page" marks the active nav link only (never more than one per page, never on a 404 URL).
+	for (const [label, tags] of pageTags) {
+		const currentCount = tags.filter(t => !t.error && t.attrs["aria-current"] === "page").length;
+		if (currentCount > 1) errors.push(`${label}: ${currentCount} elements with aria-current="page" (expected at most 1)`);
+	}
 });
 
 if (errors.length > 0) {
