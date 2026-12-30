@@ -11,15 +11,21 @@ These rules apply to every AI agent working in this repository. They supplement 
 - Authentication is simulated with `localStorage` (`users`, `currentUser`) storing plaintext credentials. CSS/JavaScript gating is UI-only, never access control. Keep this caveat stated in `README.md` and code comments.
 
 ## 2. Plan / Build / Commit Workflow
-1. **Plan first (read-only):** inspect files, explain findings, give a concrete file-by-file plan, and always end the plan with a **proposed commit** (subject and body) for the work just built.
-2. **First step of every next build:** commit the previous build using that approved subject and body — only after the user confirms the build works as expected and explicitly approves the commit.
+1. **Plan first (read-only):** inspect files, explain findings, give a concrete file-by-file plan, and always end the plan with a **proposed commit** (subject and body) for the planned work.
+2. **First step of every next build:** commit the previous build using its approved subject and body — only after the user confirms the build works as expected and explicitly approves the commit.
 3. Implement the new build following that plan, grouping related changes into one incremental build.
 4. Verify with the checks in §4 and accurately report what was and was not verified.
-5. End with the next proposed commit (subject and body) for approval in the following build.
+5. End with the next proposed commit (subject and body) and **stop with the working tree uncommitted**, ready for approval in the following build.
 
 A proposed commit is only required for plans that produce file changes; informational or conversational plans need none.
 
-Never commit, amend, push, or change git configuration without explicit approval. Push is an explicit request only, not an automatic step; Collins has authorized pushing immediately after every approved commit, so commit and `git push origin main` in the same step without batching across builds. Never discard or overwrite uncommitted user work.
+### Commit and push permission rules
+- **Plan approval is never commit approval.** Words like "Approved", "go ahead", or "build it" on a plan approve **building only**, even when the plan message contains a proposed commit block and commit subject/body. Never treat them as permission to commit or push.
+- **Default end-of-build state is uncommitted.** For normal code/markup/CSS/JS builds, finish by reporting verification results and the proposed commit subject/body, then **stop and wait with the working tree uncommitted**. Commit only when Collins gives a separate, explicit commit instruction for that build (e.g. "commit" or "commit and push").
+- **Exception — doc-only builds when Collins explicitly authorizes immediate commit/push:** If Collins explicitly designates a build as a **doc-only build** and says it can be committed and pushed immediately (or approves committing and pushing it right away), commit and run `git push origin main` in the same step once checks pass — without waiting for a later build or round. **Never self-declare a build doc-only to skip review**: this exception applies only when Collins authorizes it. Before using it, confirm via `git status --short` and `git diff --stat` that changes really are documentation/comment-only (only `.md` files, or comment-only edits with a verified zero-code-change comment-stripped diff against `HEAD`) and run `node scripts/verify.mjs`.
+- **Never change an approved commit message without re-approval.** Commit with the exact subject and body Collins approved. If build scope changes mid-build (extra files or features added) or anything in the message would change, present the updated subject and body and wait for explicit approval of that new message before committing.
+
+Never commit, amend, push, or change git configuration without explicit approval as defined above. Once a commit is explicitly approved, push is not a separate permission — Collins has authorized pushing immediately after every approved commit, so run commit and `git push origin main` in the same step without batching across builds. Never amend or force-push to rewrite an already-pushed commit; fix mistakes in a later commit instead. Never discard or overwrite uncommitted user work.
 
 ### Git staging and commit-message safety
 - Stage **explicit paths only** (`git add index.html css/index.css ...`). Never run `git add .` or `git add -A`: session exports (`session-*.md`), temporary patches, or untracked files from other tools can sit in the repo root and must never be committed.
@@ -113,7 +119,7 @@ Collins switches models and apps when one agent is unavailable or context compac
   - Which checks were actually run and which were not (explicitly separate static checks, `--dump-dom` smoke tests, and click tests).
   - Approved commit subject/body awaiting execution, and the exact open decisions Collins still needs to make.
 - **On taking over from another model**, never trust prior chat summaries or commit messages over disk state. Inspect `git log --oneline -5`, `git status --short`, and `git diff HEAD --stat` first; read any uncommitted work before touching or reverting anything, and never overwrite uncommitted work to make `HEAD` clean.
-- **When reviewing another model's commit**, check for the failure modes recorded here: commit message formatting mistakes, files staged accidentally (`session-*.md`, `.patch`), untracked assets forgotten (`assets/*.svg` added to HTML/JS but not committed), missing trailing newlines, `--` inside SVG/HTML comments, shared CSS selector side effects, missing mobile/reduced-motion rules, guest-only features placed in auth-gated scripts, and behaviors claimed as verified that were only checked statically.
+- **When reviewing another model's commit**, check for the failure modes recorded here: committing or pushing on plan approval without Collins's separate explicit commit approval, self-declaring a build doc-only to skip commit review, changing an approved commit subject/body without re-approval, commit message formatting mistakes, files staged accidentally (`session-*.md`, `.patch`), untracked assets forgotten (`assets/*.svg` added to HTML/JS but not committed), missing trailing newlines, `--` inside SVG/HTML comments, shared CSS selector side effects, missing mobile/reduced-motion rules, guest-only features placed in auth-gated scripts, and behaviors claimed as verified that were only checked statically.
 - **During app/queue glitches** (repeated pings like "pickle?" arriving in bursts or out of order): respond with a single short acknowledgment line and **no tool calls** unless Collins gives a new instruction. Never treat a delayed or duplicate message as permission to build, commit, or push. Remind Collins that switching the app's Plan/Build toggle (not asking in chat) is what unlocks write access.
 
 ## 7. Communication
