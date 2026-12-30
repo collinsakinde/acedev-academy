@@ -11,8 +11,8 @@ The repository is at Stage 1 of the direction in `PROJECT_VISION.md`: a static, 
 ### What works now
 
 - **Home (`index.html`)** — guest marketing content (hero, features, how learning works, FAQ, call to action) and a personalized dashboard card with greeting, Dashboard link, and logout for signed-in visitors.
-- **Sign up (`signup.html`)** — validated form with independent password visibility toggles, duplicate username/email checks, `currentUser` session creation, and toast feedback before redirecting to the dashboard.
-- **Sign in (`login.html`)** — validated login by username or email, password visibility toggle, stale-session cleanup on failed credentials, and toast feedback before redirecting to the dashboard.
+- **Sign up (`signup.html`)** — validated form with independent password visibility toggles, duplicate username/email checks, `currentUser` session creation, and toast feedback before redirecting to the dashboard; already signed-in visitors are redirected to the dashboard before the form paints.
+- **Sign in (`login.html`)** — validated login by username or email, password visibility toggle, stale-session cleanup on failed credentials, and toast feedback before redirecting to the dashboard; already signed-in visitors are redirected to the dashboard before the form paints.
 - **Dashboard (`dashboard.html`)** — personalized greeting from the local session, logout with toast feedback, and an early guest redirect before the page paints.
 - **Shared foundation** — Obsidian + Violet/Cyan dark theme with semantic design tokens, a masked blueprint grid and layered ambient glow, glass surfaces for nav/cards/footer, fluid typography and spacing, sticky responsive nav with session-aware links, skip link, `#toast` notifications (success and error), mobile menu, lavender pill back-to-top button, and shared SVG icons.
 - **Footer** — three zones: brand and an honest Stage 1 prototype note, links to [The Odin Project](https://www.theodinproject.com/), [freeCodeCamp](https://www.freecodecamp.org/), and [MDN Web Docs](https://developer.mozilla.org/) (opening in new tabs), and the back-to-top control; arranged in columns on wide screens and stacked centrally on mobile.
@@ -36,8 +36,11 @@ Authentication is simulated entirely in the browser with `localStorage` (`users`
 │   ├── global.css         # Tokens, blueprint grid, layout, nav, footer, toast, buttons
 │   ├── index.css          # Home sections
 │   └── forms.css          # Shared sign-in/sign-up form
+├── scripts/
+│   └── verify.mjs         # Dependency-free static checks (node scripts/verify.mjs)
 └── js/
     ├── global.js          # Session state, toast, menu, back-to-top, FAQ icons
+    ├── auth-guard.js      # Head guard sending signed-in visitors from auth pages to dashboard
     ├── index.js           # Logged-in home greeting and logout
     ├── login.js           # Sign-in validation and flow
     ├── signup.js          # Sign-up validation and flow
@@ -62,13 +65,15 @@ Then visit `http://localhost:8000`. Create an account on `signup.html` to popula
 
 ## Checking Locally
 
-There are no dependencies or automated test packages. To check the JavaScript syntax:
+There are no npm dependencies or installed test packages. Run the dependency-free static check script with Node:
 
 ```sh
-for f in js/*.js; do node --check "$f"; done
+node scripts/verify.mjs
 ```
 
-Pages are also checked in a browser for layout, navigation, and session behavior.
+It checks JavaScript syntax, HTML tag nesting, unique IDs, local `href`/`src` targets and anchors, HTML/SVG comment rules, `getElementById` references, CSS brace/comment balance, SVG XML validity (also parsed with Python's `xml.etree.ElementTree` when `python3` is available), trailing newlines, and session-guard script placement.
+
+Pages are also checked in a browser for layout, navigation, and session behavior (the script above does not replace browser checks).
 
 ## Direction
 

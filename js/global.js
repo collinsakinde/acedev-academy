@@ -14,14 +14,18 @@
 	let toastOnDone;
 
 	// Session state: CSS uses body.is-logged-in to swap guest/auth navigation and home views.
-	// Parsing is guarded because localStorage can contain corrupted JSON or be disabled.
+	// Parsing is guarded because localStorage can contain corrupted JSON or be disabled; the name check
+	// mirrors dashboard.js and auth-guard.js so CSS navigation and JS redirects never disagree.
 	let currentUser = null;
 	try {
 		currentUser = JSON.parse(localStorage.getItem("currentUser"));
 	} catch {
 		currentUser = null;
 	}
-	document.body.classList.toggle("is-logged-in", Boolean(currentUser));
+	document.body.classList.toggle(
+		"is-logged-in",
+		Boolean(currentUser && typeof currentUser.name === "string")
+	);
 
 	// Hide the toast, cancel its auto-dismiss timer, and then run any deferred navigation callback.
 	// Disabling the close button while hidden prevents keyboard focus from landing on an invisible control.

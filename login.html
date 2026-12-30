@@ -26,6 +26,11 @@
 		<link
 			rel="icon"
 			href="./assets/logo.svg" />
+
+		<!-- Blocking head script: redirects signed-in users before <body> paints so they never see the form;
+		     login.js below still handles guests deferred after global.js. -->
+		<script
+			src="./js/auth-guard.js"></script>
 	</head>
 
 	<!-- centered-page activates the shared full-height .page-wrapper / .page-center layout. -->
