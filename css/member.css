@@ -195,14 +195,72 @@
 	}
 }
 
+/* Equal external learning resource cards on the dashboard.
+   Standalone rules rather than reusing the shared .feature / .process group or .btn-primary,
+   because these cards stack three text spans and should give every external site equal weight
+   (no single filled CTA steering learners toward one resource over the others). */
+.resource-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Higher specificity selector (a.resource-card) plus explicit colors on every inner span so the
+   global a:visited rule in global.css never recolors visited cards differently from unvisited ones. */
+a.resource-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	width: 100%;
+	padding: var(--space-3);
+	border: var(--border-width) solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	background-color: rgba(167, 139, 250, 0.06);
+	color: var(--text-primary);
+	transition:
+		border-color var(--motion-base),
+		background-color var(--motion-base),
+		transform var(--motion-base);
+}
+
+.resource-name {
+	color: var(--text-primary);
+	font-size: var(--text-md);
+	font-weight: 700;
+}
+
+/* Reserve two lines of description height on the flex-item span so a shorter one-line description
+   never produces a shorter card than its neighbors. */
+.resource-desc {
+	min-height: 3em;
+	color: var(--text-muted);
+	font-size: var(--text-sm);
+}
+
+.resource-cue {
+	color: var(--accent-2);
+	font-size: var(--text-sm);
+}
+
 @media (hover: hover) and (pointer: fine) {
 	.btn-danger:hover {
 		background-color: rgba(251, 113, 133, 0.14);
 	}
+
+	a.resource-card:hover {
+		border-color: var(--accent-2);
+		background-color: rgba(167, 139, 250, 0.12);
+		transform: translateY(-2px);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.btn-danger:hover {
+	.btn-danger:hover,
+	a.resource-card:hover {
 		transform: none;
 	}
 }
