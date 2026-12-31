@@ -1,8 +1,7 @@
-// Dashboard behavior: guard the local session before the body parses, then greet the user
-// and handle logout once the DOM exists. This is a client-side prototype guard, not authorization.
-
+// Dashboard behavior: render the local account summary and handle logout after the member guard
+// allows the page to load. This is a client-side prototype view, not a secure account page.
 (() => {
-	// Guard localStorage parsing and require a valid name before allowing the dashboard to render.
+	// Safe parse because localStorage may hold corrupted JSON or an unexpected shape.
 	let user = null;
 	try {
 		user = JSON.parse(localStorage.getItem("currentUser"));
@@ -10,36 +9,58 @@
 		user = null;
 	}
 
-	// Loaded blocking in <head> so replace() stops guests before any dashboard markup paints;
-	// replace() also avoids leaving a dashboard entry in history that would bounce on Back.
+	// The blocking member-guard.js in <head> already redirects guests, but keep a defensive
+	// fallback in case a malformed session survives long enough for this deferred script to run.
 	if (!user || typeof user.name !== "string") {
 		window.location.replace("./login.html");
 		return;
 	}
 
-	// The greeting and logout button do not exist yet while <head> is parsing; wait for the DOM.
-	document.addEventListener("DOMContentLoaded", () => {
-		const greeting = document.getElementById("dashboard-greeting");
-		const logoutBtn = document.getElementById("logout-btn");
+	const greeting = document.getElementById("dashboard-greeting");
+	const username = document.getElementById("dashboard-username");
+	const email = document.getElementById("dashboard-email");
+	const interest = document.getElementById("dashboard-interest");
+	const bio = document.getElementById("dashboard-bio");
+	const bioRow = document.getElementById("dashboard-bio-row");
+	const logoutBtn = document.getElementById("logout-btn");
 
-		if (greeting) {
-			greeting.textContent = `Welcome, ${user.name}!`;
-		}
+	const name = typeof user.name === "string" ? user.name : "there";
+	if (greeting) {
+		greeting.textContent = `Welcome, ${name}!`;
+	}
+	if (username) {
+		username.textContent = typeof user.username === "string" && user.username ? user.username : "—";
+	}
+	if (email) {
+		email.textContent = typeof user.email === "string" && user.email ? user.email : "—";
+	}
+	if (interest) {
+		interest.textContent =
+			typeof user.interest === "string" && user.interest ? user.interest : "Not chosen yet";
+	}
 
-		// Clear the prototype session, then let the logout toast finish before replace()
-		// returns to sign-in so Back cannot bounce to the guarded dashboard.
-		if (logoutBtn) {
-			logoutBtn.addEventListener("click", () => {
-				localStorage.removeItem("currentUser");
+	// Bio is optional on older accounts, so hide the whole row instead of showing an empty placeholder.
+	const bioText = typeof user.bio === "string" ? user.bio.trim() : "";
+	if (bio) {
+		bio.textContent = bioText;
+	}
+	if (bioRow) {
+		bioRow.hidden = !bioText;
+	}
 
-				if (window.showToast) {
-					window.showToast("You have been logged out.", () => {
-						window.location.replace("./login.html");
-					});
-				} else {
+	// Clear the prototype session, then let the logout toast finish before replace()
+	// returns to sign-in so Back cannot bounce to the guarded dashboard.
+	if (logoutBtn) {
+		logoutBtn.addEventListener("click", () => {
+			localStorage.removeItem("currentUser");
+
+			if (window.showToast) {
+				window.showToast("You have been logged out.", () => {
 					window.location.replace("./login.html");
-				}
-			});
-		}
-	});
+				});
+			} else {
+				window.location.replace("./login.html");
+			}
+		});
+	}
 })();

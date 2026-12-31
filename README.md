@@ -13,15 +13,16 @@ The repository is at Stage 1 of the direction in `PROJECT_VISION.md`: a static, 
 - **Home (`index.html`)** — guest marketing content (hero, features, how learning works, FAQ, call to action) and a personalized dashboard card with greeting, Dashboard link, and logout for signed-in visitors.
 - **Sign up (`signup.html`)** — validated form with independent password visibility toggles, duplicate username/email checks, `currentUser` session creation, and toast feedback before redirecting to the dashboard; already signed-in visitors are redirected to the dashboard before the form paints.
 - **Sign in (`login.html`)** — validated login by username or email, password visibility toggle, stale-session cleanup on failed credentials, and toast feedback before redirecting to the dashboard; already signed-in visitors are redirected to the dashboard before the form paints.
-- **Dashboard (`dashboard.html`)** — personalized greeting from the local session, logout with toast feedback, and an early guest redirect before the page paints.
+- **Dashboard (`dashboard.html`)** — local account summary (name, username, email, main interest, optional bio), links to Profile and free learning resources, logout with toast feedback, and an early guest redirect before the page paints.
+- **Profile (`profile.html`)** — local-only profile editing (name, username, email, main interest, bio) with duplicate username/email checks that exclude the current account, JSON profile export with password omitted, and two-step local account deletion.
 - **Custom 404 page (`404.html`)** — GitHub Pages not-found page that reuses the shared navigation, footer, and card styling, with links back to Home and Sign in.
 - **Shared foundation** — Obsidian + Violet/Cyan dark theme with semantic design tokens, a masked blueprint grid and layered ambient glow, glass surfaces for nav/cards/footer, fluid typography and spacing, sticky responsive nav with session-aware links, skip link, `#toast` notifications (success and error), mobile menu, lavender pill back-to-top button, and shared SVG icons.
 - **Footer** — three zones: brand and an honest Stage 1 prototype note, links to [The Odin Project](https://www.theodinproject.com/), [freeCodeCamp](https://www.freecodecamp.org/), and [MDN Web Docs](https://developer.mozilla.org/) (opening in new tabs), and the back-to-top control; arranged in columns on wide screens and stacked centrally on mobile.
-- **Link previews and canonical URLs** — Open Graph and Twitter summary card metadata plus canonical URLs on all four pages (`noindex` on `dashboard.html` and `404.html` so personal or missing URLs stay out of search indexes).
+- **Link previews and canonical URLs** — Open Graph and Twitter summary card metadata plus canonical URLs on the main pages (`noindex` on `dashboard.html`, `profile.html`, and `404.html` so personal or missing URLs stay out of search indexes).
 
 ### Prototype authentication note
 
-Authentication is simulated entirely in the browser with `localStorage` (`users` and `currentUser`). Credentials are stored in plaintext and navigation gating is CSS/JavaScript-only. This is suitable for a local UI prototype, **not** for real accounts or access control; proper server-side authentication and permissions are a later development stage.
+Authentication is simulated entirely in the browser with `localStorage` (`users` and `currentUser`). Credentials and profile fields are stored in plaintext and navigation gating is CSS/JavaScript-only. This is suitable for a local UI prototype, **not** for real accounts or access control; proper server-side authentication and permissions are a later development stage. Profile JSON exports intentionally omit the password.
 
 ## Project Structure
 
@@ -32,22 +33,26 @@ Authentication is simulated entirely in the browser with `localStorage` (`users`
 ├── index.html             # Home (guest + logged-in views)
 ├── login.html             # Sign in
 ├── signup.html            # Sign up
-├── dashboard.html         # Basic learner dashboard
+├── dashboard.html         # Local learner dashboard
+├── profile.html           # Local profile editor and account actions
 ├── 404.html               # Custom GitHub Pages not-found page
 ├── assets/                # Shared SVG logo, menu, password-toggle, and FAQ icons
 ├── css/
 │   ├── global.css         # Tokens, blueprint grid, layout, nav, footer, toast, buttons
 │   ├── index.css          # Home sections
-│   └── forms.css          # Shared sign-in/sign-up form
+│   ├── forms.css          # Shared sign-in/sign-up form
+│   └── member.css         # Member-only dashboard/profile layout and actions
 ├── scripts/
 │   └── verify.mjs         # Dependency-free static checks (node scripts/verify.mjs)
 └── js/
     ├── global.js          # Session state, toast, menu, back-to-top, FAQ icons
     ├── auth-guard.js      # Head guard sending signed-in visitors from auth pages to dashboard
+    ├── member-guard.js    # Head guard sending guests from member pages to login
     ├── index.js           # Logged-in home greeting and logout
     ├── login.js           # Sign-in validation and flow
     ├── signup.js          # Sign-up validation and flow
-    └── dashboard.js       # Head session guard, greeting and logout
+    ├── dashboard.js       # Dashboard account summary and logout
+    └── profile.js         # Profile edit, local export, and account deletion
 ```
 
 ## Live Demo

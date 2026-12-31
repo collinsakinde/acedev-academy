@@ -1,0 +1,208 @@
+/* Member-only page styles: loaded only on dashboard.html and profile.html after global.css.
+   It does not change global.css or forms.css so guest/auth pages keep their existing layout.
+   .dashboard-card already provides the card surface; these rules add stacked layout, data rows,
+   and form controls that fit inside that card without inheriting forms.css's form-wide button fill. */
+
+/* .page-center > main has no gap by default; this stacks member cards with the same vertical rhythm. */
+.member-stack {
+	gap: var(--space-4);
+}
+
+/* Left-align card content because account details and profile forms read better than centered text. */
+.member-card {
+	align-items: stretch;
+	text-align: left;
+}
+
+.member-card h2,
+.member-card p {
+	max-width: none;
+}
+
+/* Label/value rows: dt stays muted and fixed-width, dd grows and wraps long emails/usernames safely. */
+.member-details {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	width: 100%;
+}
+
+.member-detail-row {
+	display: flex;
+	gap: var(--space-2);
+	align-items: flex-start;
+	flex-wrap: wrap;
+}
+
+.member-detail-row dt {
+	min-width: 7.5rem;
+	color: var(--text-muted);
+	font-weight: 600;
+}
+
+.member-detail-row dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.member-note {
+	color: var(--text-muted);
+	font-size: var(--text-sm);
+}
+
+/* Keep bio line breaks readable while using textContent (not innerHTML) for safety. */
+#dashboard-bio {
+	white-space: pre-line;
+}
+
+/* Shared action row for links and buttons inside cards. */
+.member-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	align-items: center;
+	width: 100%;
+}
+
+.member-actions .btn-primary,
+.member-actions .btn-secondary,
+.member-actions .btn-danger {
+	text-align: center;
+}
+
+/* Destructive action is visually quieter than primary: outlined error color, no filled red block. */
+.btn-danger {
+	display: inline-block;
+	width: auto;
+	min-height: 2.75rem;
+	background-color: transparent;
+	color: var(--error);
+	border: var(--border-width) solid var(--error);
+	border-radius: var(--radius-md);
+	font-family: inherit;
+	font-size: var(--text-md);
+	font-weight: 600;
+	padding: var(--space-2) var(--space-4);
+	cursor: pointer;
+	transition:
+		background-color var(--motion-base),
+		border-color var(--motion-base),
+		transform var(--motion-base);
+}
+
+/* Profile form sits inside a .dashboard-card, so reset card-centered alignment and reuse tokens
+   instead of loading forms.css (forms.css would turn every form button into a full-width accent CTA). */
+.profile-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	width: 100%;
+}
+
+.profile-form .form-group {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	width: 100%;
+}
+
+.profile-form label {
+	font-size: var(--text-base);
+	font-weight: 600;
+}
+
+.profile-form input,
+.profile-form select,
+.profile-form textarea {
+	width: 100%;
+	min-height: clamp(3rem, 2.75rem + 1vw, 3.5rem);
+	font-size: var(--text-base);
+	font-family: inherit;
+	line-height: 1.5;
+	border: var(--border-width) solid var(--border-strong);
+	border-radius: var(--radius-md);
+	color: var(--text-primary);
+	background-color: var(--surface-input);
+	padding: var(--space-2);
+	transition:
+		border-color var(--motion-fast),
+		box-shadow var(--motion-fast);
+}
+
+.profile-form textarea {
+	min-height: 8rem;
+	resize: vertical;
+}
+
+.profile-form select {
+	cursor: pointer;
+}
+
+.profile-form input:focus,
+.profile-form select:focus,
+.profile-form textarea:focus {
+	outline: var(--focus-width) solid var(--focus-ring);
+	outline-offset: 2px;
+	border-color: var(--accent-2);
+	box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.profile-form input:invalid:not(:placeholder-shown),
+.profile-form textarea:invalid:not(:placeholder-shown) {
+	border-color: var(--error);
+	box-shadow: 0 0 6px var(--error-glow);
+	outline-color: var(--error);
+}
+
+/* Two-step delete confirmation stays hidden until JS opens it, so the destructive confirm is not
+   a one-tap accident. */
+#delete-confirm[hidden] {
+	display: none !important;
+}
+
+#delete-confirm {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	width: 100%;
+	padding: var(--space-3);
+	border: var(--border-width) solid var(--error);
+	border-radius: var(--radius-md);
+	background-color: rgba(251, 113, 133, 0.08);
+}
+
+#delete-confirm p {
+	max-width: none;
+}
+
+@media (max-width: 58rem) {
+	.member-actions .btn-primary,
+	.member-actions .btn-secondary,
+	.member-actions .btn-danger {
+		width: 100%;
+	}
+}
+
+@media (max-width: 26rem) {
+	.member-detail-row {
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.member-detail-row dt {
+		min-width: 0;
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.btn-danger:hover {
+		background-color: rgba(251, 113, 133, 0.14);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn-danger:hover {
+		transform: none;
+	}
+}

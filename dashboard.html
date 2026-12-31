@@ -40,10 +40,14 @@
 			name="twitter:card"
 			content="summary" />
 
-		<!-- global.css holds the shared layout, nav, toast, and .dashboard-card used here. -->
+		<!-- global.css holds the shared layout, nav, toast, and .dashboard-card used here; member.css adds
+		     local-only member-page layout and action styles after it. -->
 		<link
 			rel="stylesheet"
 			href="./css/global.css" />
+		<link
+			rel="stylesheet"
+			href="./css/member.css" />
 		<link
 			rel="icon"
 			href="./assets/logo.svg" />
@@ -51,7 +55,7 @@
 		<!-- Blocking head script: checks the local session before <body> parses so guests
 		     redirect without seeing the dashboard; global.js still initializes deferred UI. -->
 		<script
-			src="./js/dashboard.js"></script>
+			src="./js/member-guard.js"></script>
 	</head>
 
 	<!-- centered-page activates the shared full-height .page-wrapper / .page-center layout. -->
@@ -121,6 +125,10 @@
 						</a>
 					</li>
 
+					<li class="auth-only">
+						<a href="./profile.html">Profile</a>
+					</li>
+
 					<li class="guest-only">
 						<a href="./login.html">Login</a>
 					</li>
@@ -153,18 +161,80 @@
 				</header>
 				<main
 					id="main-content"
-					class="auth-only"
+					class="auth-only member-stack"
 					tabindex="-1">
-					<!-- The blocking js/dashboard.js guard redirects to login.html before this section can render for guests. -->
-					<section class="dashboard-card">
+					<!-- member-guard.js redirects to login.html before this renders for guests; dashboard.js fills
+					     the account summary. Values are plain localStorage prototype data, not verified profile data. -->
+					<section class="dashboard-card member-card">
 						<h2>Account</h2>
 						<p id="dashboard-greeting">Your local session is active.</p>
-						<button
-							type="button"
-							id="logout-btn"
-							class="btn-secondary">
-							Log out
-						</button>
+						<dl class="member-details">
+							<div class="member-detail-row">
+								<dt>Username</dt>
+								<dd id="dashboard-username">—</dd>
+							</div>
+							<div class="member-detail-row">
+								<dt>Email</dt>
+								<dd id="dashboard-email">—</dd>
+							</div>
+							<div class="member-detail-row">
+								<dt>Main interest</dt>
+								<dd id="dashboard-interest">Not chosen yet</dd>
+							</div>
+							<div
+								class="member-detail-row"
+								id="dashboard-bio-row"
+								hidden>
+								<dt>Bio</dt>
+								<dd id="dashboard-bio"></dd>
+							</div>
+						</dl>
+						<p class="member-note">Stored only in this browser (plain text prototype).</p>
+						<div class="member-actions">
+							<a
+								href="./profile.html"
+								class="btn-primary">
+								Edit profile
+							</a>
+							<button
+								type="button"
+								id="logout-btn"
+								class="btn-secondary">
+								Log out
+							</button>
+						</div>
+					</section>
+
+					<!-- Honest next-step section: AceDev lessons are not hosted here yet, so link to real free resources. -->
+					<section class="dashboard-card member-card">
+						<h2>Start learning today</h2>
+						<p>
+							AceDev courses are not hosted here yet. While this prototype grows, use these
+							free resources to start building real skills.
+						</p>
+						<div class="member-actions">
+							<a
+								href="https://www.theodinproject.com/"
+								class="btn-primary"
+								target="_blank"
+								rel="noopener noreferrer">
+								The Odin Project
+							</a>
+							<a
+								href="https://www.freecodecamp.org/"
+								class="btn-secondary"
+								target="_blank"
+								rel="noopener noreferrer">
+								freeCodeCamp
+							</a>
+							<a
+								href="https://developer.mozilla.org/"
+								class="btn-secondary"
+								target="_blank"
+								rel="noopener noreferrer">
+								MDN Web Docs
+							</a>
+						</div>
 					</section>
 				</main>
 			</div>
@@ -222,10 +292,12 @@
 			</footer>
 		</div>
 
-		<!-- global.js runs deferred to set is-logged-in and define showToast; dashboard.js
-		     already guarded in <head> and renders greeting/logout on DOMContentLoaded. -->
+		<!-- global.js sets is-logged-in and defines showToast; dashboard.js renders summary and handles logout. -->
 		<script
 			src="./js/global.js"
+			defer></script>
+		<script
+			src="./js/dashboard.js"
 			defer></script>
 	</body>
 </html>

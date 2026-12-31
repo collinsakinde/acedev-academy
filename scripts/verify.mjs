@@ -418,18 +418,20 @@ runSection("Session script loading conventions", () => {
 
 	assertBlockingHeadGuard("login.html", "./js/auth-guard.js");
 	assertBlockingHeadGuard("signup.html", "./js/auth-guard.js");
-	assertBlockingHeadGuard("dashboard.html", "./js/dashboard.js");
+	assertBlockingHeadGuard("dashboard.html", "./js/member-guard.js");
+	assertBlockingHeadGuard("profile.html", "./js/member-guard.js");
 });
 
 // ---------------------------------------------------------------------------
 // 7. Canonical URLs, social preview meta, and custom 404 metadata
-//    (add future public member pages such as profile.html or plan.html to expectedCanonical once built)
+//    (add future public member pages such as plan.html to expectedCanonical once built)
 // ---------------------------------------------------------------------------
 const expectedCanonical = new Map([
 	["index.html", "https://collinsakinde.github.io/acedev-academy/"],
 	["login.html", "https://collinsakinde.github.io/acedev-academy/login.html"],
 	["signup.html", "https://collinsakinde.github.io/acedev-academy/signup.html"],
-	["dashboard.html", "https://collinsakinde.github.io/acedev-academy/dashboard.html"]
+	["dashboard.html", "https://collinsakinde.github.io/acedev-academy/dashboard.html"],
+	["profile.html", "https://collinsakinde.github.io/acedev-academy/profile.html"]
 ]);
 
 runSection("Canonical, social meta, and 404 rules", () => {
@@ -461,9 +463,11 @@ runSection("Canonical, social meta, and 404 rules", () => {
 		if (meta.get("twitter:card") !== "summary") errors.push(`${page}: twitter:card must be "summary"`);
 	}
 
-	const dashboardRobots = (pageTags.get("dashboard.html") || []).filter(t => t.name === "meta" && t.attrs.name === "robots");
-	if (!dashboardRobots.some(t => (t.attrs.content || "").includes("noindex"))) {
-		errors.push('dashboard.html: expected <meta name="robots" content="noindex">');
+	for (const page of ["dashboard.html", "profile.html"]) {
+		const robots = (pageTags.get(page) || []).filter(t => t.name === "meta" && t.attrs.name === "robots");
+		if (!robots.some(t => (t.attrs.content || "").includes("noindex"))) {
+			errors.push(`${page}: expected <meta name="robots" content="noindex">`);
+		}
 	}
 
 	const nfTags = (pageTags.get("404.html") || []).filter(t => !t.error);
